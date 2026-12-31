@@ -16,8 +16,9 @@ window.STUDIO_CATEGORIES = [
 ];
 
 window.STUDIO_TOOLS = [
-  // IMAGE STUDIO (10 LIVE in index.html)
+  // IMAGE STUDIO (11 LIVE in index.html)
   { id: "img-splitter", cat: "image", name: "Image Splitter Pro", desc: "Split photos into custom grids (2x2, 3x3, 4x4, 1x3, custom) and export ZIP/PDF.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-grid-maker-v11", cat: "image", name: "Grid Maker v1.1 (Gap + Crop)", desc: "Splitter upgrade: draggable crop border, 0-200px gap fill (color or transparent), 3x1/2x3/3x2 presets, photo-full.jpg in ZIP.", url: "index.html", status: "live", tag: "v1.1" },
   { id: "img-resizer", cat: "image", name: "Image Resizer", desc: "Resize images by px or percentage with aspect ratio lock.", url: "index.html", status: "live", tag: "v1.0" },
   { id: "img-compressor", cat: "image", name: "Image Compressor", desc: "Shrink JPG, PNG, and WebP sizes directly in your browser.", url: "index.html", status: "live", tag: "v1.0" },
   { id: "img-crop-avatar", cat: "image", name: "Crop & Circle Avatar", desc: "Square/ratio cropper plus crisp circular profile avatar export.", url: "index.html", status: "live", tag: "v1.0" },
@@ -65,7 +66,6 @@ window.STUDIO_TOOLS = [
   { id: "math-date", cat: "math", name: "Age & Date Difference", desc: "Exact years, months, days between any two dates.", url: "tools/math-science.html#date", status: "live", tag: "v2.0" },
 
   // QUEUED BATCHES (ROADMAP FOR PALLY PRs)
-  { id: "q-img-grid-v11", cat: "image", name: "Grid Maker v1.1 (Gap + Crop)", desc: "Draggable crop border, 0-200px gaps, 3x1/2x3/3x2 presets, photo-full.jpg.", url: "ROADMAP.md", status: "queued", tag: "Batch 1" },
   { id: "q-img-batch", cat: "image", name: "Batch Image Tools (110+ more)", desc: "Color transfer, line art extractor, jigsaw maker, seal extractor, HEIC/SVG.", url: "ROADMAP.md", status: "queued", tag: "Batch 2" },
   { id: "q-pdf-pack", cat: "pdf", name: "PDF Studio Pack (74 tools)", desc: "Merge, split, rotate, PDF to image, compress, deskew, watermark via pdf-lib/PDF.js.", url: "ROADMAP.md", status: "queued", tag: "Batch 3" },
   { id: "q-audio-pack", cat: "audio", name: "Audio Studio Pack (54 tools)", desc: "Trim, merge, convert, volume/speed, BPM detector, tone/metronome via Web Audio/WASM.", url: "ROADMAP.md", status: "queued", tag: "Batch 4" },
