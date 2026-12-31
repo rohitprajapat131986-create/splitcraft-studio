@@ -89,7 +89,7 @@
 
   // ---- Navigation ----
   const TOOL_META = {
-    splitter: ["Image Splitter Pro", "Grid, exact pixels, draggable guides, batch ZIP, Instagram order & multi-sheet poster PDF."],
+    splitter: ["Image Splitter Pro", "Grid, draggable crop border, 0–200px gap fill, draggable guides, batch ZIP with photo-full.jpg & poster PDF."],
     resizer: ["Image Resizer", "Exact px or % scaling with aspect lock and social media presets."],
     compressor: ["Image Compressor", "Shrink file size live with WebP/JPG/PNG quality control."],
     cropper: ["Crop & Circle Avatar", "Rectangle, rounded corners or circular transparent PNG export."],
@@ -128,17 +128,22 @@
   });
 
   // =========================================================================
-  // TOOL 1: IMAGE SPLITTER PRO
+  // TOOL 1: IMAGE SPLITTER PRO (Grid Maker v1.1 — crop border + gap)
   // =========================================================================
   const splitState = {
     images: [], // { img, file, name, w, h }
     activeIdx: 0,
     cols: 3,
     rows: 3,
-    xGuides: [1 / 3, 2 / 3], // normalized 0..1
+    xGuides: [1 / 3, 2 / 3], // normalized 0..1 inside the crop area
     yGuides: [1 / 3, 2 / 3],
+    crop: { x: 0, y: 0, w: 1, h: 1 }, // normalized 0..1 on the image
+    gap: 0, // px, 0..200
+    gapColor: "#ffffff",
+    gapTransparent: false,
     zoom: 1,
-    results: [] // { folder, name, blob, url }
+    results: [], // { folder, name, blob, url }
+    fullExports: [] // { folder, blob } -> photo-full.jpg in ZIP
   };
 
   function evenGuides(cols, rows) {
@@ -208,6 +213,91 @@
     });
   }
 
+  // Positions the crop box and the guides inside the current crop area
+  function updateOverlayPositions() {
+    const layer = $("guidesLayer");
+    const c = splitState.crop;
+    const box = layer.querySelector(".crop-box");
+    if (box) {
+      box.style.left = (c.x * 100) + "%";
+      box.style.top = (c.y * 100) + "%";
+      box.style.width = (c.w * 100) + "%";
+      box.style.height = (c.h * 100) + "%";
+    }
+    layer.querySelectorAll(".guide-v").forEach((el) => {
+      const idx = Number(el.dataset.idx);
+      el.style.left = ((c.x + splitState.xGuides[idx] * c.w) * 100) + "%";
+    });
+    layer.querySelectorAll(".guide-h").forEach((el) => {
+      const idx = Number(el.dataset.idx);
+      el.style.top = ((c.y + splitState.yGuides[idx] * c.h) * 100) + "%";
+    });
+  }
+
+  function attachCropDrag(box) {
+    box.addEventListener("pointerdown", (e) => {
+      if (e.target.classList.contains("crop-handle")) return;
+      e.preventDefault();
+      box.setPointerCapture(e.pointerId);
+      const wrapRect = $("splitStageWrap").getBoundingClientRect();
+      const start = { px: e.clientX, py: e.clientY, x: splitState.crop.x, y: splitState.crop.y };
+      const onMove = (ev) => {
+        const dx = (ev.clientX - start.px) / wrapRect.width;
+        const dy = (ev.clientY - start.py) / wrapRect.height;
+        const c = splitState.crop;
+        c.x = Math.max(0, Math.min(1 - c.w, start.x + dx));
+        c.y = Math.max(0, Math.min(1 - c.h, start.y + dy));
+        updateOverlayPositions();
+      };
+      const onUp = () => {
+        box.removeEventListener("pointermove", onMove);
+        box.removeEventListener("pointerup", onUp);
+      };
+      box.addEventListener("pointermove", onMove);
+      box.addEventListener("pointerup", onUp);
+    });
+  }
+
+  function attachCropHandleDrag(handle, dir) {
+    handle.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      handle.setPointerCapture(e.pointerId);
+      const wrapRect = $("splitStageWrap").getBoundingClientRect();
+      const start = { px: e.clientX, py: e.clientY, ...splitState.crop };
+      const onMove = (ev) => {
+        const dx = (ev.clientX - start.px) / wrapRect.width;
+        const dy = (ev.clientY - start.py) / wrapRect.height;
+        const MIN = 0.05;
+        let x = start.x, y = start.y, w = start.w, h = start.h;
+        if (dir.includes("w")) {
+          const nx = Math.max(0, Math.min(start.x + start.w - MIN, start.x + dx));
+          w = start.w + (start.x - nx);
+          x = nx;
+        }
+        if (dir.includes("e")) {
+          w = Math.max(MIN, Math.min(1 - start.x, start.w + dx));
+        }
+        if (dir.includes("n")) {
+          const ny = Math.max(0, Math.min(start.y + start.h - MIN, start.y + dy));
+          h = start.h + (start.y - ny);
+          y = ny;
+        }
+        if (dir.includes("s")) {
+          h = Math.max(MIN, Math.min(1 - start.y, start.h + dy));
+        }
+        splitState.crop = { x, y, w, h };
+        updateOverlayPositions();
+      };
+      const onUp = () => {
+        handle.removeEventListener("pointermove", onMove);
+        handle.removeEventListener("pointerup", onUp);
+      };
+      handle.addEventListener("pointermove", onMove);
+      handle.addEventListener("pointerup", onUp);
+    });
+  }
+
   function renderSplitPreview() {
     const item = currentSplitImg();
     const canvas = $("splitPreviewCanvas");
@@ -234,11 +324,24 @@
     ctx.drawImage(item.img, 0, 0, dw, dh);
     $("splitDims").textContent = `${item.w}×${item.h}px`;
 
+    // Draggable crop border (v1.1)
+    const box = document.createElement("div");
+    box.className = "crop-box";
+    box.title = "Drag to move crop · drag handles to resize";
+    attachCropDrag(box);
+    ["nw", "ne", "sw", "se", "n", "s", "w", "e"].forEach((dir) => {
+      const hd = document.createElement("div");
+      hd.className = "crop-handle " + dir;
+      attachCropHandleDrag(hd, dir);
+      box.appendChild(hd);
+    });
+    layer.appendChild(box);
+
     // Draggable vertical guides
     splitState.xGuides.forEach((pos, idx) => {
       const el = document.createElement("div");
       el.className = "guide-v";
-      el.style.left = (pos * 100) + "%";
+      el.dataset.idx = String(idx);
       el.title = "Drag to adjust cut";
       attachGuideDrag(el, "x", idx, dw, dh);
       layer.appendChild(el);
@@ -247,33 +350,37 @@
     splitState.yGuides.forEach((pos, idx) => {
       const el = document.createElement("div");
       el.className = "guide-h";
-      el.style.top = (pos * 100) + "%";
+      el.dataset.idx = String(idx);
       el.title = "Drag to adjust cut";
       attachGuideDrag(el, "y", idx, dw, dh);
       layer.appendChild(el);
     });
+
+    updateOverlayPositions();
   }
 
   function attachGuideDrag(el, axis, idx, dw, dh) {
     el.addEventListener("pointerdown", (e) => {
       e.preventDefault();
+      e.stopPropagation();
       el.setPointerCapture(e.pointerId);
       const wrapRect = $("splitStageWrap").getBoundingClientRect();
       const onMove = (ev) => {
+        const c = splitState.crop;
         if (axis === "x") {
           const min = idx > 0 ? splitState.xGuides[idx - 1] + 0.02 : 0.02;
           const max = idx < splitState.xGuides.length - 1 ? splitState.xGuides[idx + 1] - 0.02 : 0.98;
-          let r = (ev.clientX - wrapRect.left) / wrapRect.width;
+          let r = ((ev.clientX - wrapRect.left) / wrapRect.width - c.x) / c.w;
           r = Math.max(min, Math.min(max, r));
           splitState.xGuides[idx] = r;
-          el.style.left = (r * 100) + "%";
+          el.style.left = ((c.x + r * c.w) * 100) + "%";
         } else {
           const min = idx > 0 ? splitState.yGuides[idx - 1] + 0.02 : 0.02;
           const max = idx < splitState.yGuides.length - 1 ? splitState.yGuides[idx + 1] - 0.02 : 0.98;
-          let r = (ev.clientY - wrapRect.top) / wrapRect.height;
+          let r = ((ev.clientY - wrapRect.top) / wrapRect.height - c.y) / c.h;
           r = Math.max(min, Math.min(max, r));
           splitState.yGuides[idx] = r;
-          el.style.top = (r * 100) + "%";
+          el.style.top = ((c.y + r * c.h) * 100) + "%";
         }
       };
       const onUp = () => {
@@ -335,12 +442,24 @@
   $("splitCols").addEventListener("change", () => syncGridInputs($("splitCols").value, $("splitRows").value));
   $("splitRows").addEventListener("change", () => syncGridInputs($("splitCols").value, $("splitRows").value));
   $("btnResetGuides").addEventListener("click", () => { evenGuides(splitState.cols, splitState.rows); renderSplitPreview(); });
+  $("btnResetCrop").addEventListener("click", () => { splitState.crop = { x: 0, y: 0, w: 1, h: 1 }; updateOverlayPositions(); });
   $("splitZoom").addEventListener("input", (e) => {
     splitState.zoom = Number(e.target.value) / 100;
     $("splitZoomVal").textContent = e.target.value + "%";
     renderSplitPreview();
   });
   $("splitQuality").addEventListener("input", (e) => $("splitQualityVal").textContent = e.target.value + "%");
+
+  // Grid Maker v1.1: gap controls
+  $("splitGap").addEventListener("input", (e) => {
+    splitState.gap = Math.max(0, Math.min(200, Number(e.target.value) || 0));
+    $("splitGapVal").textContent = splitState.gap + "px";
+  });
+  $("splitGapColor").addEventListener("input", (e) => { splitState.gapColor = e.target.value; });
+  $("splitGapTransparent").addEventListener("change", (e) => {
+    splitState.gapTransparent = e.target.checked;
+    $("splitGapColor").disabled = e.target.checked;
+  });
 
   $("btnApplyPxSplit").addEventListener("click", () => {
     const item = currentSplitImg();
@@ -349,13 +468,16 @@
     const th = parseInt($("tileHeightPx").value, 10);
     if (!tw && !th) return toast("Enter tile width or height in px");
 
+    const c = splitState.crop;
+    const cwPx = Math.max(1, Math.round(item.w * c.w));
+    const chPx = Math.max(1, Math.round(item.h * c.h));
     splitState.xGuides = [];
-    if (tw && tw < item.w) {
-      for (let x = tw; x < item.w; x += tw) splitState.xGuides.push(x / item.w);
+    if (tw && tw < cwPx) {
+      for (let x = tw; x < cwPx; x += tw) splitState.xGuides.push(x / cwPx);
     }
     splitState.yGuides = [];
-    if (th && th < item.h) {
-      for (let y = th; y < item.h; y += th) splitState.yGuides.push(y / item.h);
+    if (th && th < chPx) {
+      for (let y = th; y < chPx; y += th) splitState.yGuides.push(y / chPx);
     }
     splitState.cols = splitState.xGuides.length + 1;
     splitState.rows = splitState.yGuides.length + 1;
@@ -368,7 +490,15 @@
   $("btnSplitReset").addEventListener("click", () => {
     splitState.images = [];
     splitState.results = [];
+    splitState.fullExports = [];
     splitState.activeIdx = 0;
+    splitState.crop = { x: 0, y: 0, w: 1, h: 1 };
+    splitState.gap = 0;
+    splitState.gapTransparent = false;
+    $("splitGap").value = 0;
+    $("splitGapVal").textContent = "0px";
+    $("splitGapTransparent").checked = false;
+    $("splitGapColor").disabled = false;
     $("tileWidthPx").value = "";
     $("tileHeightPx").value = "";
     $("splitResultsPanel").classList.add("hidden");
@@ -386,39 +516,66 @@
     const mime = "image/" + fmt;
     const quality = Number($("splitQuality").value) / 100;
     const order = $("splitOrder").value;
+    const crop = splitState.crop;
+    const gap = Math.max(0, Math.min(200, splitState.gap || 0));
+    const gapHalf = gap / 2;
+    const gapColor = splitState.gapColor;
+    const gapTransparent = splitState.gapTransparent;
 
     splitState.results.forEach((r) => URL.revokeObjectURL(r.url));
     splitState.results = [];
+    splitState.fullExports = [];
 
     const grid = $("splitTilesGrid");
     grid.innerHTML = "";
 
     const totalImages = splitState.images.length;
     for (const item of splitState.images) {
-      const xs = [0, ...splitState.xGuides.map((r) => Math.round(r * item.w)), item.w];
-      const ys = [0, ...splitState.yGuides.map((r) => Math.round(r * item.h)), item.h];
+      const cx0 = crop.x * item.w;
+      const cy0 = crop.y * item.h;
+      const cw = crop.w * item.w;
+      const ch = crop.h * item.h;
+      const xs = [Math.round(cx0), ...splitState.xGuides.map((r) => Math.round(cx0 + r * cw)), Math.round(cx0 + cw)];
+      const ys = [Math.round(cy0), ...splitState.yGuides.map((r) => Math.round(cy0 + r * ch)), Math.round(cy0 + ch)];
       const cols = xs.length - 1;
       const rows = ys.length - 1;
 
       const coords = [];
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          coords.push({ r, c, x: xs[c], y: ys[r], w: Math.max(1, xs[c + 1] - xs[c]), h: Math.max(1, ys[r + 1] - ys[r]) });
+          coords.push({
+            r, c,
+            x: xs[c], y: ys[r],
+            w: Math.max(1, xs[c + 1] - xs[c]),
+            h: Math.max(1, ys[r + 1] - ys[r]),
+            firstCol: c === 0, lastCol: c === cols - 1,
+            firstRow: r === 0, lastRow: r === rows - 1
+          });
         }
       }
       if (order === "instagram") coords.reverse();
 
       let postNum = 1;
       for (const cell of coords) {
+        const insetL = cell.firstCol ? 0 : Math.round(gapHalf);
+        const insetR = cell.lastCol ? 0 : Math.round(gapHalf);
+        const insetT = cell.firstRow ? 0 : Math.round(gapHalf);
+        const insetB = cell.lastRow ? 0 : Math.round(gapHalf);
+        const innerW = Math.max(1, cell.w - insetL - insetR);
+        const innerH = Math.max(1, cell.h - insetT - insetB);
+
         const out = document.createElement("canvas");
         out.width = cell.w;
         out.height = cell.h;
         const octx = out.getContext("2d");
         if (fmt === "jpeg") {
-          octx.fillStyle = "#ffffff";
+          octx.fillStyle = gap > 0 && !gapTransparent ? gapColor : "#ffffff";
+          octx.fillRect(0, 0, cell.w, cell.h);
+        } else if (gap > 0 && !gapTransparent) {
+          octx.fillStyle = gapColor;
           octx.fillRect(0, 0, cell.w, cell.h);
         }
-        octx.drawImage(item.img, cell.x, cell.y, cell.w, cell.h, 0, 0, cell.w, cell.h);
+        octx.drawImage(item.img, cell.x + insetL, cell.y + insetT, innerW, innerH, insetL, insetT, innerW, innerH);
 
         const blob = await new Promise((res) => out.toBlob(res, mime, quality));
         const fname = order === "instagram"
@@ -438,10 +595,18 @@
         grid.appendChild(card);
         postNum++;
       }
+
+      // Grid Maker v1.1: also export the cropped full picture as photo-full.jpg
+      const full = document.createElement("canvas");
+      full.width = Math.max(1, Math.round(cw));
+      full.height = Math.max(1, Math.round(ch));
+      full.getContext("2d").drawImage(item.img, Math.round(cx0), Math.round(cy0), Math.round(cw), Math.round(ch), 0, 0, full.width, full.height);
+      const fullBlob = await new Promise((res) => full.toBlob(res, "image/jpeg", 0.92));
+      splitState.fullExports.push({ folder: totalImages > 1 ? item.name : "", blob: fullBlob });
     }
 
     $("splitCountBadge").textContent = splitState.results.length;
-    $("splitBatchNote").textContent = totalImages > 1 ? `${totalImages} images batched into folders inside ZIP` : `${splitState.cols}×${splitState.rows} tiles ready`;
+    $("splitBatchNote").textContent = (totalImages > 1 ? `${totalImages} images batched into folders inside ZIP` : `${splitState.cols}×${splitState.rows} tiles ready`) + " · + photo-full.jpg in ZIP";
     $("splitResultsPanel").classList.remove("hidden");
     $("btnDownloadZip").classList.remove("hidden");
     toast(`Split complete: ${splitState.results.length} pieces`);
@@ -454,6 +619,10 @@
     for (const r of splitState.results) {
       const path = r.folder ? `${r.folder}/${r.name}` : r.name;
       zip.file(path, r.blob);
+    }
+    for (const f of splitState.fullExports) {
+      const path = f.folder ? `${f.folder}/photo-full.jpg` : "photo-full.jpg";
+      zip.file(path, f.blob);
     }
     const zipBlob = await zip.generateAsync({ type: "blob" });
     downloadBlob(zipBlob, "splitcraft_tiles.zip");
