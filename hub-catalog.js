@@ -16,8 +16,9 @@ window.STUDIO_CATEGORIES = [
 ];
 
 window.STUDIO_TOOLS = [
-  // IMAGE STUDIO (10 LIVE in index.html)
+  // IMAGE STUDIO (11 LIVE in index.html + 16 LIVE Batch 2 in tools/image-batch-2.html)
   { id: "img-splitter", cat: "image", name: "Image Splitter Pro", desc: "Split photos into custom grids (2x2, 3x3, 4x4, 1x3, custom) and export ZIP/PDF.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-grid-maker-v11", cat: "image", name: "Grid Maker v1.1 (Gap + Crop)", desc: "Splitter upgrade: draggable crop border, 0-200px gap fill (color or transparent), 3x1/2x3/3x2 presets, photo-full.jpg in ZIP.", url: "index.html", status: "live", tag: "v1.1" },
   { id: "img-resizer", cat: "image", name: "Image Resizer", desc: "Resize images by px or percentage with aspect ratio lock.", url: "index.html", status: "live", tag: "v1.0" },
   { id: "img-compressor", cat: "image", name: "Image Compressor", desc: "Shrink JPG, PNG, and WebP sizes directly in your browser.", url: "index.html", status: "live", tag: "v1.0" },
   { id: "img-crop-avatar", cat: "image", name: "Crop & Circle Avatar", desc: "Square/ratio cropper plus crisp circular profile avatar export.", url: "index.html", status: "live", tag: "v1.0" },
@@ -27,6 +28,38 @@ window.STUDIO_TOOLS = [
   { id: "img-pixel-art", cat: "image", name: "Pixel Art & Halftone", desc: "Turn images into retro pixel art or dot halftone posters.", url: "index.html", status: "live", tag: "v1.0" },
   { id: "img-dpi-calc", cat: "image", name: "Aspect Ratio & DPI Calc", desc: "Calculate exact aspect ratios, print sizes, and DPI scaling.", url: "index.html", status: "live", tag: "v1.0" },
   { id: "img-metadata", cat: "image", name: "Metadata Inspector & Stripper", desc: "Inspect file details and export clean images without EXIF metadata.", url: "index.html", status: "live", tag: "v1.0" },
+
+  // IMAGE STUDIO BATCH 2 (16 LIVE in tools/image-batch-2.html)
+  { id: "img-b2-palette", cat: "image", name: "Palette Extractor", desc: "Dominant color palette from any image (color-thief).", url: "tools/image-batch-2.html#palette", status: "live", tag: "v2.1" },
+  { id: "img-b2-eyedropper", cat: "image", name: "Eyedropper", desc: "Click the image to grab the exact pixel color and hex.", url: "tools/image-batch-2.html#eyedropper", status: "live", tag: "v2.1" },
+  { id: "img-b2-heic", cat: "image", name: "HEIC to JPG/PNG", desc: "Convert iPhone HEIC/HEIF photos in the browser (heic2any).", url: "tools/image-batch-2.html#heic", status: "live", tag: "v2.1" },
+  { id: "img-b2-svg", cat: "image", name: "SVG to PNG", desc: "Rasterize SVG files to PNG at 1x-4x scale.", url: "tools/image-batch-2.html#svg", status: "live", tag: "v2.1" },
+  { id: "img-b2-exif", cat: "image", name: "EXIF Reader", desc: "Read EXIF/GPS metadata from photos (exifr).", url: "tools/image-batch-2.html#exif", status: "live", tag: "v2.1" },
+  { id: "img-b2-cropper", cat: "image", name: "Pro Cropper", desc: "Aspect-ratio crop with zoom and rotate (cropperjs).", url: "tools/image-batch-2.html#cropper", status: "live", tag: "v2.1" },
+  { id: "img-b2-compress", cat: "image", name: "Batch Compressor", desc: "Compress many images at once and download a ZIP.", url: "tools/image-batch-2.html#compress", status: "live", tag: "v2.1" },
+  { id: "img-b2-colortransfer", cat: "image", name: "Color Transfer", desc: "Apply one photo's color mood to another (mean/std transfer).", url: "tools/image-batch-2.html#colortransfer", status: "live", tag: "v2.1" },
+  { id: "img-b2-lineart", cat: "image", name: "Line Art Extractor", desc: "Turn photos into pencil sketch / line art.", url: "tools/image-batch-2.html#lineart", status: "live", tag: "v2.1" },
+  { id: "img-b2-bgremove", cat: "image", name: "Background Remover", desc: "Make the corner background color transparent by tolerance.", url: "tools/image-batch-2.html#bgremove", status: "live", tag: "v2.1" },
+  { id: "img-b2-rounded", cat: "image", name: "Rounded Mask", desc: "Rounded-corner transparent PNG mask.", url: "tools/image-batch-2.html#rounded", status: "live", tag: "v2.1" },
+  { id: "img-b2-passport", cat: "image", name: "Passport Photo", desc: "35x45mm, 2x2in, 33x48mm crops at 300 DPI.", url: "tools/image-batch-2.html#passport", status: "live", tag: "v2.1" },
+  { id: "img-b2-filters", cat: "image", name: "Photo Filters", desc: "Brightness, contrast, saturation, hue, grayscale, sepia.", url: "tools/image-batch-2.html#filters", status: "live", tag: "v2.1" },
+  { id: "img-b2-vignette", cat: "image", name: "Vignette", desc: "Darken photo edges with a radial vignette.", url: "tools/image-batch-2.html#vignette", status: "live", tag: "v2.1" },
+  { id: "img-b2-jigsaw", cat: "image", name: "Jigsaw Pieces", desc: "Split an image into interlocking jigsaw pieces (ZIP).", url: "tools/image-batch-2.html#jigsaw", status: "live", tag: "v2.1" },
+  { id: "img-b2-convert", cat: "image", name: "Format Converter", desc: "Batch convert PNG / JPG / WebP and download a ZIP.", url: "tools/image-batch-2.html#convert", status: "live", tag: "v2.1" },
+
+  // PDF STUDIO BATCH 3 (12 LIVE in tools/pdf-studio.html)
+  { id: "pdf-merge", cat: "pdf", name: "Merge PDFs", desc: "Combine several PDFs into one file (pdf-lib).", url: "tools/pdf-studio.html#merge", status: "live", tag: "v2.2" },
+  { id: "pdf-extract", cat: "pdf", name: "Extract Pages", desc: "Keep selected pages (e.g. 1-3,5) as a new PDF.", url: "tools/pdf-studio.html#extract", status: "live", tag: "v2.2" },
+  { id: "pdf-splitall", cat: "pdf", name: "Split All Pages", desc: "Split every page into its own PDF (ZIP).", url: "tools/pdf-studio.html#splitall", status: "live", tag: "v2.2" },
+  { id: "pdf-rotate", cat: "pdf", name: "Rotate PDF", desc: "Rotate all pages 90/180/270 degrees.", url: "tools/pdf-studio.html#rotate", status: "live", tag: "v2.2" },
+  { id: "pdf-delete", cat: "pdf", name: "Delete Pages", desc: "Remove selected pages from a PDF.", url: "tools/pdf-studio.html#delete", status: "live", tag: "v2.2" },
+  { id: "pdf-reorder", cat: "pdf", name: "Reorder Pages", desc: "Rearrange pages in a custom order.", url: "tools/pdf-studio.html#reorder", status: "live", tag: "v2.2" },
+  { id: "pdf-toimg", cat: "pdf", name: "PDF to PNG/JPG", desc: "Render PDF pages to images (ZIP, pdf.js).", url: "tools/pdf-studio.html#toimg", status: "live", tag: "v2.2" },
+  { id: "pdf-fromimg", cat: "pdf", name: "Images to PDF", desc: "Combine images into one PDF (pdf-lib).", url: "tools/pdf-studio.html#fromimg", status: "live", tag: "v2.2" },
+  { id: "pdf-watermark", cat: "pdf", name: "Watermark PDF", desc: "Stamp text watermark on every page.", url: "tools/pdf-studio.html#watermark", status: "live", tag: "v2.2" },
+  { id: "pdf-pagenum", cat: "pdf", name: "Add Page Numbers", desc: "Add page numbers to the bottom of every page.", url: "tools/pdf-studio.html#pagenum", status: "live", tag: "v2.2" },
+  { id: "pdf-metadata", cat: "pdf", name: "PDF Info & Metadata", desc: "Inspect and edit PDF title/author metadata.", url: "tools/pdf-studio.html#metadata", status: "live", tag: "v2.2" },
+  { id: "pdf-text", cat: "pdf", name: "Extract Text", desc: "Pull text out of a PDF and download a .txt (pdf.js).", url: "tools/pdf-studio.html#text", status: "live", tag: "v2.2" },
 
   // DEV STUDIO (10 LIVE in tools/dev-studio.html)
   { id: "dev-json", cat: "dev", name: "JSON Formatter & Validator", desc: "Pretty print, minify, validate, and copy JSON instantly.", url: "tools/dev-studio.html#json", status: "live", tag: "v2.0" },
@@ -65,9 +98,8 @@ window.STUDIO_TOOLS = [
   { id: "math-date", cat: "math", name: "Age & Date Difference", desc: "Exact years, months, days between any two dates.", url: "tools/math-science.html#date", status: "live", tag: "v2.0" },
 
   // QUEUED BATCHES (ROADMAP FOR PALLY PRs)
-  { id: "q-img-grid-v11", cat: "image", name: "Grid Maker v1.1 (Gap + Crop)", desc: "Draggable crop border, 0-200px gaps, 3x1/2x3/3x2 presets, photo-full.jpg.", url: "ROADMAP.md", status: "queued", tag: "Batch 1" },
-  { id: "q-img-batch", cat: "image", name: "Batch Image Tools (110+ more)", desc: "Color transfer, line art extractor, jigsaw maker, seal extractor, HEIC/SVG.", url: "ROADMAP.md", status: "queued", tag: "Batch 2" },
-  { id: "q-pdf-pack", cat: "pdf", name: "PDF Studio Pack (74 tools)", desc: "Merge, split, rotate, PDF to image, compress, deskew, watermark via pdf-lib/PDF.js.", url: "ROADMAP.md", status: "queued", tag: "Batch 3" },
+  { id: "q-img-batch", cat: "image", name: "Batch Image Tools (more coming)", desc: "Batch 2 in progress: 16 live in image-batch-2.html; remaining tools queued.", url: "ROADMAP.md", status: "queued", tag: "Batch 2" },
+  { id: "q-pdf-pack", cat: "pdf", name: "PDF Studio Pack (in progress)", desc: "Batch 3 in progress: 12 live in pdf-studio.html; compress, deskew, booklet, forms etc. queued.", url: "ROADMAP.md", status: "queued", tag: "Batch 3" },
   { id: "q-audio-pack", cat: "audio", name: "Audio Studio Pack (54 tools)", desc: "Trim, merge, convert, volume/speed, BPM detector, tone/metronome via Web Audio/WASM.", url: "ROADMAP.md", status: "queued", tag: "Batch 4" },
   { id: "q-video-pack", cat: "video", name: "Video Studio Pack (53 tools)", desc: "Trim, compress, video to GIF, compare, slideshow maker via FFmpeg.wasm.", url: "ROADMAP.md", status: "queued", tag: "Batch 5" },
   { id: "q-physics-pack", cat: "physics", name: "Physics Sims Pack (196 tools)", desc: "Optics ray diagram, projectile motion, pendulum, oscilloscope, formula solvers.", url: "ROADMAP.md", status: "queued", tag: "Batch 6" },
