@@ -2,12 +2,13 @@
 
 A fast, 100% browser-side, zero-backend **All-in-One Studio Hub** with a game-style launcher UI (`Ctrl+K` quick search, favorites, category cards, random tool launcher, and `localStorage` XP/level explorer tracker).
 
-## Live Modules (69 Working Tools)
+## Live Modules (81 Working Tools)
 
 - **Studio Game Hub:** [`hub.html`](hub.html) — Central launcher for all live tools and queued roadmap batches
 - **Image Studio (10 live v1.0 tools + Grid Maker v1.1):** [`index.html`](index.html) — Image Splitter Pro, Grid Maker v1.1 (draggable crop border, 0–200px gap fill, `photo-full.jpg` in ZIP), Resizer, Compressor, Crop & Circle Avatar, Rotate/Border/Shadow, Collage Grid, Watermark, Pixel Art & Halftone, Aspect Ratio & DPI Calc, Metadata Inspector/Stripper
 - **Image Studio Batch 2 (16 live v2.1 tools):** [`tools/image-batch-2.html`](tools/image-batch-2.html) — Palette Extractor, Eyedropper, HEIC to JPG/PNG, SVG to PNG, EXIF Reader, Pro Cropper, Batch Compressor, Color Transfer, Line Art Extractor, Background Remover, Rounded Mask, Passport Photo, Photo Filters, Vignette, Jigsaw Pieces, Format Converter
 - **PDF Studio Batch 3 (12 live v2.2 tools):** [`tools/pdf-studio.html`](tools/pdf-studio.html) — Merge, Extract Pages, Split All, Rotate, Delete Pages, Reorder, PDF to PNG/JPG, Images to PDF, Watermark, Page Numbers, Metadata, Extract Text
+- **Audio Studio Batch 4 (12 live v2.3 tools):** [`tools/audio-studio.html`](tools/audio-studio.html) — Trimmer, Audio to WAV, Volume Booster, Speed Changer, Reverse, Fade, Merge, Tone Generator, Metronome, BPM Tapper, Waveform Image, Noise Generator
 - **Dev Studio (10 live v2.0 tools):** [`tools/dev-studio.html`](tools/dev-studio.html) — JSON, Base64, URL, JWT, SHA-256/SHA-1, UUID v4, Password Generator, Regex Tester, Timestamp, Color Converter
 - **Text & Productivity (10 live v2.0 tools):** [`tools/text-productivity.html`](tools/text-productivity.html) — Word Counter, Case Converter, Diff Checker, Sort/Dedupe, Find & Replace, Markdown Preview, QR Code Generator, Stopwatch & Timer, Picker Wheel, Slug & Word Frequency
 - **Math, Finance & Science (10 live v2.0 tools):** [`tools/math-science.html`](tools/math-science.html) — Scientific Calculator, Percentage/Discount, EMI/Loan, SIP & Compound Interest, Quadratic Solver, Fraction/GCD/LCM, BMI & BMR, Unit Converter, Number Base Converter, Age & Date Difference

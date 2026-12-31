@@ -61,6 +61,20 @@ window.STUDIO_TOOLS = [
   { id: "pdf-metadata", cat: "pdf", name: "PDF Info & Metadata", desc: "Inspect and edit PDF title/author metadata.", url: "tools/pdf-studio.html#metadata", status: "live", tag: "v2.2" },
   { id: "pdf-text", cat: "pdf", name: "Extract Text", desc: "Pull text out of a PDF and download a .txt (pdf.js).", url: "tools/pdf-studio.html#text", status: "live", tag: "v2.2" },
 
+  // AUDIO STUDIO BATCH 4 (12 LIVE in tools/audio-studio.html)
+  { id: "aud-trim", cat: "audio", name: "Audio Trimmer", desc: "Cut audio by start/end seconds and download WAV.", url: "tools/audio-studio.html#trim", status: "live", tag: "v2.3" },
+  { id: "aud-towav", cat: "audio", name: "Audio to WAV", desc: "Decode MP3/M4A/OGG in the browser and export WAV.", url: "tools/audio-studio.html#towav", status: "live", tag: "v2.3" },
+  { id: "aud-gain", cat: "audio", name: "Volume Booster", desc: "Boost or lower audio volume by percentage.", url: "tools/audio-studio.html#gain", status: "live", tag: "v2.3" },
+  { id: "aud-speed", cat: "audio", name: "Speed Changer", desc: "Speed up or slow audio 0.5x-2x.", url: "tools/audio-studio.html#speed", status: "live", tag: "v2.3" },
+  { id: "aud-reverse", cat: "audio", name: "Reverse Audio", desc: "Play audio backwards and download WAV.", url: "tools/audio-studio.html#reverse", status: "live", tag: "v2.3" },
+  { id: "aud-fade", cat: "audio", name: "Fade In / Out", desc: "Add fade-in and fade-out to audio.", url: "tools/audio-studio.html#fade", status: "live", tag: "v2.3" },
+  { id: "aud-merge", cat: "audio", name: "Merge Audio", desc: "Join several audio files back to back (WAV).", url: "tools/audio-studio.html#merge", status: "live", tag: "v2.3" },
+  { id: "aud-tone", cat: "audio", name: "Tone Generator", desc: "Sine/square/saw/triangle tone with play and WAV download.", url: "tools/audio-studio.html#tone", status: "live", tag: "v2.3" },
+  { id: "aud-metronome", cat: "audio", name: "Metronome", desc: "Render a click-track WAV at any BPM.", url: "tools/audio-studio.html#metronome", status: "live", tag: "v2.3" },
+  { id: "aud-bpmtap", cat: "audio", name: "BPM Tapper", desc: "Tap the beat to measure BPM.", url: "tools/audio-studio.html#bpmtap", status: "live", tag: "v2.3" },
+  { id: "aud-waveform", cat: "audio", name: "Waveform Image", desc: "Render audio waveform to a PNG.", url: "tools/audio-studio.html#waveform", status: "live", tag: "v2.3" },
+  { id: "aud-noise", cat: "audio", name: "Noise Generator", desc: "White, pink or brown noise generator (WAV).", url: "tools/audio-studio.html#noise", status: "live", tag: "v2.3" },
+
   // DEV STUDIO (10 LIVE in tools/dev-studio.html)
   { id: "dev-json", cat: "dev", name: "JSON Formatter & Validator", desc: "Pretty print, minify, validate, and copy JSON instantly.", url: "tools/dev-studio.html#json", status: "live", tag: "v2.0" },
   { id: "dev-base64", cat: "dev", name: "Base64 Encode / Decode", desc: "UTF-8 safe Base64 encoder and decoder.", url: "tools/dev-studio.html#base64", status: "live", tag: "v2.0" },
@@ -100,7 +114,7 @@ window.STUDIO_TOOLS = [
   // QUEUED BATCHES (ROADMAP FOR PALLY PRs)
   { id: "q-img-batch", cat: "image", name: "Batch Image Tools (more coming)", desc: "Batch 2 in progress: 16 live in image-batch-2.html; remaining tools queued.", url: "ROADMAP.md", status: "queued", tag: "Batch 2" },
   { id: "q-pdf-pack", cat: "pdf", name: "PDF Studio Pack (in progress)", desc: "Batch 3 in progress: 12 live in pdf-studio.html; compress, deskew, booklet, forms etc. queued.", url: "ROADMAP.md", status: "queued", tag: "Batch 3" },
-  { id: "q-audio-pack", cat: "audio", name: "Audio Studio Pack (54 tools)", desc: "Trim, merge, convert, volume/speed, BPM detector, tone/metronome via Web Audio/WASM.", url: "ROADMAP.md", status: "queued", tag: "Batch 4" },
+  { id: "q-audio-pack", cat: "audio", name: "Audio Studio Pack (in progress)", desc: "Batch 4 in progress: 12 live in audio-studio.html; more queued.", url: "ROADMAP.md", status: "queued", tag: "Batch 4" },
   { id: "q-video-pack", cat: "video", name: "Video Studio Pack (53 tools)", desc: "Trim, compress, video to GIF, compare, slideshow maker via FFmpeg.wasm.", url: "ROADMAP.md", status: "queued", tag: "Batch 5" },
   { id: "q-physics-pack", cat: "physics", name: "Physics Sims Pack (196 tools)", desc: "Optics ray diagram, projectile motion, pendulum, oscilloscope, formula solvers.", url: "ROADMAP.md", status: "queued", tag: "Batch 6" },
   { id: "q-chem-pack", cat: "chemistry", name: "Chemistry Lab Pack (70 tools)", desc: "Equation balancer, molar mass, periodic table, pH & titration calculators.", url: "ROADMAP.md", status: "queued", tag: "Batch 7" }
