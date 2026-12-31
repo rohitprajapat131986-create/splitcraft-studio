@@ -849,7 +849,8 @@
   // =========================================================================
   // TOOL 9: RATIO & DPI CALCULATOR
   // =========================================================================
-  function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }\n  function renderCalc() {
+  function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+  function renderCalc() {
     const w = Math.max(1, parseInt($("calcW").value, 10) || 1);
     const h = Math.max(1, parseInt($("calcH").value, 10) || 1);
     const dpi = Math.max(10, parseInt($("calcDpi").value, 10) || 300);
