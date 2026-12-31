@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text &amp; Productivity Studio (10 Tools) | SplitCraft Studio</title>
+  <link rel="stylesheet" href="../hub-styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="../hub.html"><span>SplitCraft Studio</span><span class="brand-badge">TEXT · 10</span></a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../hub.html">🎮 Hub</a>
+        <a class="nav-btn" href="../index.html">🖼️ Image</a>
+        <a class="nav-btn" href="dev-studio.html">💻 Dev</a>
+        <a class="nav-btn active" href="text-productivity.html">⚡ Text</a>
+        <a class="nav-btn" href="math-science.html">📐 Math</a>
+      </nav>
+    </header>
+
+    <div class="studio-layout">
+      <aside class="sidebar" id="toolMenu"></aside>
+      <main class="panel">
+        <section data-pane="counter">
+          <h2>Word &amp; Character Counter</h2>
+          <p class="sub">Real-time counts for words, characters, sentences, paragraphs, and reading time.</p>
+          <div class="field"><textarea id="wcIn" oninput="updateWc()" placeholder="Type or paste your text..."></textarea></div>
+          <div class="stat-grid">
+            <div class="stat"><div class="stat-val" id="wcWords">0</div><div class="stat-lbl">Words</div></div>
+            <div class="stat"><div class="stat-val" id="wcChars">0</div><div class="stat-lbl">Chars</div></div>
+            <div class="stat"><div class="stat-val" id="wcSent">0</div><div class="stat-lbl">Sentences</div></div>
+            <div class="stat"><div class="stat-val" id="wcRead">0 min</div><div class="stat-lbl">Read Time</div></div>
+          </div>
+        </section>
+
+        <section data-pane="case" class="hidden">
+          <h2>Case Converter</h2>
+          <p class="sub">Convert text between popular writing and coding cases.</p>
+          <div class="field"><textarea id="caseIn" placeholder="hello world from splitcraft studio"></textarea></div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="toCase('upper')">UPPER</button>
+            <button class="btn" onclick="toCase('lower')">lower</button>
+            <button class="btn" onclick="toCase('title')">Title Case</button>
+            <button class="btn" onclick="toCase('camel')">camelCase</button>
+            <button class="btn" onclick="toCase('snake')">snake_case</button>
+            <button class="btn" onclick="toCase('kebab')">kebab-case</button>
+          </div>
+          <div class="output" id="caseOut">Converted text appears here...</div>
+        </section>
+
+        <section data-pane="diff" class="hidden">
+          <h2>Text Diff Checker</h2>
+          <p class="sub">Compare original and updated text line by line.</p>
+          <div class="row field">
+            <div class="grow"><label>Original Text</label><textarea id="diffA"></textarea></div>
+            <div class="grow"><label>Modified Text</label><textarea id="diffB"></textarea></div>
+          </div>
+          <button class="btn btn-primary" onclick="runDiff()">Compare Lines</button>
+          <div class="output" id="diffOut">Diff summary appears here...</div>
+        </section>
+
+        <section data-pane="sort" class="hidden">
+          <h2>Sort, Dedupe &amp; Clean Lines</h2>
+          <p class="sub">Clean lists in one click.</p>
+          <div class="field"><textarea id="sortIn" placeholder="banana\napple\nbanana\n  cherry  \n"></textarea></div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="sortAct('az')">Sort A-Z</button>
+            <button class="btn" onclick="sortAct('za')">Sort Z-A</button>
+            <button class="btn" onclick="sortAct('dedupe')">Remove Duplicates</button>
+            <button class="btn" onclick="sortAct('trim')">Trim &amp; Drop Blanks</button>
+          </div>
+          <div class="output" id="sortOut">Cleaned lines appear here...</div>
+        </section>
+
+        <section data-pane="replace" class="hidden">
+          <h2>Find &amp; Replace</h2>
+          <p class="sub">Bulk find and replace plain text or regex.</p>
+          <div class="field"><textarea id="frText" placeholder="Paste text here..."></textarea></div>
+          <div class="row field">
+            <div class="grow"><label>Find</label><input type="text" id="frFind" /></div>
+            <div class="grow"><label>Replace with</label><input type="text" id="frRep" /></div>
+            <label><input type="checkbox" id="frRx" /> Regex</label>
+          </div>
+          <button class="btn btn-primary" onclick="runReplace()">Replace All</button>
+          <div class="output" id="frOut">Result appears here...</div>
+        </section>
+
+        <section data-pane="markdown" class="hidden">
+          <h2>Markdown Live Preview</h2>
+          <p class="sub">Write headings, bold, italic, code, lists, and links.</p>
+          <div class="row field" style="align-items:stretch;">
+            <div class="grow"><textarea id="mdIn" oninput="renderMd()" style="min-height:200px;"># Hello SplitCraft\n\nWrite **bold**, *italic*, or `inline code`.\n\n- Fast\n- Private\n- Browser side</textarea></div>
+            <div class="grow output" id="mdOut" style="margin-top:0;font-family:inherit;min-height:200px;"></div>
+          </div>
+        </section>
+
+        <section data-pane="qr" class="hidden">
+          <h2>QR Code Generator</h2>
+          <p class="sub">Generate a crisp PNG QR code and download it instantly.</p>
+          <div class="field"><input type="text" id="qrIn" value="https://github.com/rohitprajapat131986-create/splitcraft-studio" /></div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="makeQr()">Generate QR</button>
+            <button class="btn" onclick="dlQr()">Download PNG</button>
+          </div>
+          <div style="margin-top:14px;"><canvas id="qrCanvas" style="background:#fff;border-radius:12px;padding:8px;"></canvas></div>
+        </section>
+
+        <section data-pane="timer" class="hidden">
+          <h2>Stopwatch &amp; Countdown Timer</h2>
+          <p class="sub">Handy focus timer with audio alert.</p>
+          <div class="stat" style="margin-bottom:12px;">
+            <div class="stat-val" id="swDisplay" style="font-size:2.2rem;">00:00.0</div>
+            <div class="stat-lbl">Stopwatch</div>
+          </div>
+          <div class="row" style="margin-bottom:20px;">
+            <button class="btn btn-primary" onclick="swStart()">Start</button>
+            <button class="btn" onclick="swStop()">Pause</button>
+            <button class="btn" onclick="swReset()">Reset</button>
+          </div>
+          <div class="row">
+            <div class="grow"><label>Countdown (seconds)</label><input type="number" id="cdSec" value="60" min="1" /></div>
+            <button class="btn btn-primary" onclick="cdStart()">Start Countdown</button>
+            <div class="stat-val" id="cdDisplay" style="min-width:90px;text-align:center;">01:00</div>
+          </div>
+        </section>
+
+        <section data-pane="wheel" class="hidden">
+          <h2>Random Name Picker Wheel</h2>
+          <p class="sub">One item per line. Spin to pick a fair random winner!</p>
+          <div class="row" style="align-items:flex-start;">
+            <div class="grow">
+              <textarea id="wheelIn" oninput="drawWheel(0)">Dishant\nPally\nSplitCraft\nImage Pro\nDev Studio\nMath Lab</textarea>
+              <button class="btn btn-primary" style="margin-top:10px;" onclick="spinWheel()">🎡 Spin Wheel</button>
+              <div class="output" id="wheelOut">Winner will show here...</div>
+            </div>
+            <canvas id="wheelCanvas" width="280" height="280" style="max-width:100%;"></canvas>
+          </div>
+        </section>
+
+        <section data-pane="slug" class="hidden">
+          <h2>Slug Generator &amp; Word Frequency</h2>
+          <p class="sub">Create clean URL slugs and see your top repeated words.</p>
+          <div class="field"><textarea id="slugIn" placeholder="10 Best Free Browser Tools in 2026!"></textarea></div>
+          <button class="btn btn-primary" onclick="runSlug()">Generate Slug &amp; Frequency</button>
+          <div class="output" id="slugOut">Result appears here...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      ["counter", "Word Counter"],
+      ["case", "Case Converter"],
+      ["diff", "Text Diff Checker"],
+      ["sort", "Sort & Dedupe"],
+      ["replace", "Find & Replace"],
+      ["markdown", "Markdown Preview"],
+      ["qr", "QR Code Generator"],
+      ["timer", "Stopwatch & Timer"],
+      ["wheel", "Spin Picker Wheel"],
+      ["slug", "Slug & Frequency"]
+    ];
+    const menu = document.getElementById("toolMenu");
+    function showPane(id) {
+      document.querySelectorAll("[data-pane]").forEach(el => el.classList.toggle("hidden", el.dataset.pane !== id));
+      menu.querySelectorAll(".side-item").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+      history.replaceState(null, "", "#" + id);
+      if (id === "wheel") drawWheel(wheelAngle);
+      if (id === "markdown") renderMd();
+      if (id === "qr") makeQr();
+    }
+    menu.innerHTML = ITEMS.map(([id, label]) => `<button class="side-item" data-id="${id}">${label}</button>`).join("");
+    menu.querySelectorAll(".side-item").forEach(b => b.onclick = () => showPane(b.dataset.id));
+
+    function updateWc() {
+      const t = document.getElementById("wcIn").value;
+      const words = t.trim() ? t.trim().split(/\s+/).length : 0;
+      const sent = t.trim() ? (t.match(/[.!?]+/g) || []).length || 1 : 0;
+      document.getElementById("wcWords").textContent = words;
+      document.getElementById("wcChars").textContent = t.length;
+      document.getElementById("wcSent").textContent = sent;
+      document.getElementById("wcRead").textContent = Math.max(0, Math.ceil(words / 200)) + " min";
+    }
+    function toCase(mode) {
+      const s = document.getElementById("caseIn").value;
+      const words = s.trim().split(/[\s_-]+/).filter(Boolean);
+      let out = s;
+      if (mode === "upper") out = s.toUpperCase();
+      else if (mode === "lower") out = s.toLowerCase();
+      else if (mode === "title") out = s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      else if (mode === "camel") out = words.map((w, i) => i === 0 ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1).toLowerCase()).join("");
+      else if (mode === "snake") out = words.map(w => w.toLowerCase()).join("_");
+      else if (mode === "kebab") out = words.map(w => w.toLowerCase()).join("-");
+      document.getElementById("caseOut").textContent = out;
+    }
+    function runDiff() {
+      const a = document.getElementById("diffA").value.split("\n");
+      const b = document.getElementById("diffB").value.split("\n");
+      const max = Math.max(a.length, b.length), out = [];
+      for (let i = 0; i < max; i++) {
+        if (a[i] === b[i]) out.push(`  L${i+1}: ${a[i] ?? ""}`);
+        else {
+          if (a[i] !== undefined) out.push(`- L${i+1}: ${a[i]}`);
+          if (b[i] !== undefined) out.push(`+ L${i+1}: ${b[i]}`);
+        }
+      }
+      document.getElementById("diffOut").textContent = out.join("\n") || "Both texts are identical.";
+    }
+    function sortAct(mode) {
+      let lines = document.getElementById("sortIn").value.split("\n");
+      if (mode === "az") lines.sort((a, b) => a.localeCompare(b));
+      else if (mode === "za") lines.sort((a, b) => b.localeCompare(a));
+      else if (mode === "dedupe") lines = [...new Set(lines)];
+      else if (mode === "trim") lines = lines.map(l => l.trim()).filter(Boolean);
+      document.getElementById("sortOut").textContent = lines.join("\n");
+    }
+    function runReplace() {
+      const txt = document.getElementById("frText").value;
+      const find = document.getElementById("frFind").value;
+      const rep = document.getElementById("frRep").value;
+      if (!find) return;
+      try {
+        const useRx = document.getElementById("frRx").checked;
+        const rx = useRx ? new RegExp(find, "g") : new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+        const count = (txt.match(rx) || []).length;
+        document.getElementById("frOut").textContent = `Replaced ${count} match(es):\n\n` + txt.replace(rx, rep);
+      } catch (e) { document.getElementById("frOut").textContent = "Error: " + e.message; }
+    }
+    function esc(s) { return s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+    function renderMd() {
+      let html = esc(document.getElementById("mdIn").value)
+        .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+        .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+        .replace(/^# (.*)$/gm, "<h1>$1</h1>")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/^- (.*)$/gm, "• $1")
+        .replace(/\n/g, "<br>");
+      document.getElementById("mdOut").innerHTML = html;
+    }
+    function makeQr() {
+      const text = document.getElementById("qrIn").value.trim() || "https://airtap.ai";
+      if (window.QRCode && QRCode.toCanvas) {
+        QRCode.toCanvas(document.getElementById("qrCanvas"), text, { width: 220, margin: 2 });
+      }
+    }
+    function dlQr() {
+      const a = document.createElement("a");
+      a.download = "splitcraft-qr.png";
+      a.href = document.getElementById("qrCanvas").toDataURL("image/png");
+      a.click();
+    }
+    let swTimer = null, swStartTs = 0, swElapsed = 0, cdTimer = null;
+    function swFmt(ms) { const s = ms / 1000; const m = Math.floor(s / 60); return String(m).padStart(2,"0") + ":" + (s % 60).toFixed(1).padStart(4,"0"); }
+    function swStart() { if (swTimer) return; swStartTs = Date.now() - swElapsed; swTimer = setInterval(() => { swElapsed = Date.now() - swStartTs; document.getElementById("swDisplay").textContent = swFmt(swElapsed); }, 100); }
+    function swStop() { clearInterval(swTimer); swTimer = null; }
+    function swReset() { swStop(); swElapsed = 0; document.getElementById("swDisplay").textContent = "00:00.0"; }
+    function cdStart() {
+      clearInterval(cdTimer);
+      let left = Math.max(1, parseInt(document.getElementById("cdSec").value || "60", 10));
+      const upd = () => document.getElementById("cdDisplay").textContent = String(Math.floor(left/60)).padStart(2,"0") + ":" + String(left%60).padStart(2,"0");
+      upd();
+      cdTimer = setInterval(() => {
+        left--; upd();
+        if (left <= 0) { clearInterval(cdTimer); try { const ctx = new (window.AudioContext||window.webkitAudioContext)(); const o = ctx.createOscillator(); o.connect(ctx.destination); o.start(); setTimeout(() => o.stop(), 350); } catch {} }
+      }, 1000);
+    }
+    let wheelAngle = 0, spinning = false;
+    function getWheelItems() { return document.getElementById("wheelIn").value.split("\n").map(s => s.trim()).filter(Boolean); }
+    function drawWheel(angle) {
+      const c = document.getElementById("wheelCanvas"), ctx = c.getContext("2d"), items = getWheelItems();
+      const colors = ["#7c5cff","#00d4ff","#22c55e","#f59e0b","#ef4444","#ec4899","#14b8a6","#6366f1"];
+      ctx.clearRect(0, 0, c.width, c.height);
+      if (!items.length) return;
+      const r = c.width / 2 - 8, cx = c.width / 2, cy = c.height / 2, step = (Math.PI * 2) / items.length;
+      items.forEach((it, i) => {
+        ctx.beginPath(); ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, angle + i * step, angle + (i + 1) * step);
+        ctx.fillStyle = colors[i % colors.length]; ctx.fill();
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle + (i + 0.5) * step);
+        ctx.fillStyle = "#fff"; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(it.slice(0, 14), r - 10, 4); ctx.restore();
+      });
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(cx + r + 8, cy); ctx.lineTo(cx + r - 10, cy - 8); ctx.lineTo(cx + r - 10, cy + 8); ctx.closePath(); ctx.fill();
+    }
+    function spinWheel() {
+      if (spinning) return; const items = getWheelItems(); if (!items.length) return;
+      spinning = true;
+      const target = wheelAngle + Math.PI * 8 + Math.random() * Math.PI * 2;
+      const start = wheelAngle, t0 = performance.now(), dur = 2400;
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        wheelAngle = start + (target - start) * ease;
+        drawWheel(wheelAngle);
+        if (p < 1) requestAnimationFrame(frame);
+        else {
+          spinning = false;
+          const step = (Math.PI * 2) / items.length;
+          const norm = ((-wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(norm / step) % items.length;
+          document.getElementById("wheelOut").textContent = "Winner: " + items[idx];
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    function runSlug() {
+      const t = document.getElementById("slugIn").value;
+      const slug = t.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+      const freq = {};
+      (t.toLowerCase().match(/[a-z0-9]+/g) || []).forEach(w => freq[w] = (freq[w] || 0) + 1);
+      const top = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([w, c]) => `${w}: ${c}`).join("\n");
+      document.getElementById("slugOut").textContent = "SLUG:\n" + slug + "\n\nTOP WORDS:\n" + (top || "None");
+    }
+    showPane(ITEMS.some(([id]) => "#" + id === location.hash) ? location.hash.slice(1) : "counter");
+  </script>
+</body>
+</html>

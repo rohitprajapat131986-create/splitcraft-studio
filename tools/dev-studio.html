@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev Studio (10 Tools) | SplitCraft Studio</title>
+  <link rel="stylesheet" href="../hub-styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="../hub.html"><span>SplitCraft Studio</span><span class="brand-badge">DEV · 10</span></a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../hub.html">🎮 Hub</a>
+        <a class="nav-btn" href="../index.html">🖼️ Image</a>
+        <a class="nav-btn active" href="dev-studio.html">💻 Dev</a>
+        <a class="nav-btn" href="text-productivity.html">⚡ Text</a>
+        <a class="nav-btn" href="math-science.html">📐 Math</a>
+      </nav>
+    </header>
+
+    <div class="studio-layout">
+      <aside class="sidebar" id="toolMenu"></aside>
+      <main class="panel">
+        <section data-pane="json">
+          <h2>JSON Formatter &amp; Validator</h2>
+          <p class="sub">Format, minify, and validate JSON locally in your browser.</p>
+          <div class="field"><textarea id="jsonIn" placeholder='{"hello":"world","items":[1,2,3]}'></textarea></div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="formatJson(2)">Pretty Format</button>
+            <button class="btn" onclick="formatJson(0)">Minify</button>
+            <button class="btn" onclick="copyEl('jsonOut')">Copy Output</button>
+          </div>
+          <div class="output" id="jsonOut">Output will appear here...</div>
+        </section>
+
+        <section data-pane="base64" class="hidden">
+          <h2>Base64 Encode / Decode</h2>
+          <p class="sub">UTF-8 safe Base64 conversion.</p>
+          <div class="field"><textarea id="b64In" placeholder="Enter text or Base64 string..."></textarea></div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="b64Encode()">Encode</button>
+            <button class="btn" onclick="b64Decode()">Decode</button>
+            <button class="btn" onclick="copyEl('b64Out')">Copy</button>
+          </div>
+          <div class="output" id="b64Out">Output will appear here...</div>
+        </section>
+
+        <section data-pane="url" class="hidden">
+          <h2>URL Encode / Decode</h2>
+          <p class="sub">Safely encode or decode URL strings and query parameters.</p>
+          <div class="field"><textarea id="urlIn" placeholder="https://example.com/?q=hello world&a=1"></textarea></div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="urlAct('enc')">Encode Component</button>
+            <button class="btn" onclick="urlAct('dec')">Decode Component</button>
+            <button class="btn" onclick="copyEl('urlOut')">Copy</button>
+          </div>
+          <div class="output" id="urlOut">Output will appear here...</div>
+        </section>
+
+        <section data-pane="jwt" class="hidden">
+          <h2>JWT Decoder</h2>
+          <p class="sub">Decode header, payload, and expiry locally (never sent anywhere).</p>
+          <div class="field"><textarea id="jwtIn" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea></div>
+          <button class="btn btn-primary" onclick="decodeJwt()">Decode JWT</button>
+          <div class="output" id="jwtOut">Paste a JWT token above...</div>
+        </section>
+
+        <section data-pane="hash" class="hidden">
+          <h2>SHA-256 / SHA-1 Hash Generator</h2>
+          <p class="sub">Uses the native browser Web Crypto API.</p>
+          <div class="field"><textarea id="hashIn" placeholder="Text to hash..."></textarea></div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="makeHash('SHA-256')">SHA-256</button>
+            <button class="btn" onclick="makeHash('SHA-1')">SHA-1</button>
+            <button class="btn" onclick="makeHash('SHA-512')">SHA-512</button>
+            <button class="btn" onclick="copyEl('hashOut')">Copy</button>
+          </div>
+          <div class="output" id="hashOut">Hash will appear here...</div>
+        </section>
+
+        <section data-pane="uuid" class="hidden">
+          <h2>UUID v4 Generator</h2>
+          <p class="sub">Generate cryptographically random UUID v4 strings.</p>
+          <div class="row">
+            <div class="grow"><input type="number" id="uuidCount" value="5" min="1" max="50" /></div>
+            <button class="btn btn-primary" onclick="genUuids()">Generate UUIDs</button>
+            <button class="btn" onclick="copyEl('uuidOut')">Copy All</button>
+          </div>
+          <div class="output" id="uuidOut">Click Generate UUIDs...</div>
+        </section>
+
+        <section data-pane="password" class="hidden">
+          <h2>Password Generator</h2>
+          <p class="sub">Generate strong passwords locally with entropy check.</p>
+          <div class="row field">
+            <div class="grow"><label>Length</label><input type="number" id="pwLen" value="16" min="6" max="128" /></div>
+            <label><input type="checkbox" id="pwUpper" checked /> A-Z</label>
+            <label><input type="checkbox" id="pwNum" checked /> 0-9</label>
+            <label><input type="checkbox" id="pwSym" checked /> Symbols</label>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" onclick="genPassword()">Generate Password</button>
+            <button class="btn" onclick="copyEl('pwOut')">Copy</button>
+          </div>
+          <div class="output" id="pwOut">Click Generate Password...</div>
+        </section>
+
+        <section data-pane="regex" class="hidden">
+          <h2>Regex Live Tester</h2>
+          <p class="sub">Test a regular expression pattern and inspect all matches.</p>
+          <div class="row field">
+            <div class="grow"><label>Pattern</label><input type="text" id="rxPat" placeholder="\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b" /></div>
+            <div style="width:90px;"><label>Flags</label><input type="text" id="rxFlags" value="g" /></div>
+          </div>
+          <div class="field"><label>Test Text</label><textarea id="rxText" placeholder="Paste text to match against..."></textarea></div>
+          <button class="btn btn-primary" onclick="testRegex()">Run Regex</button>
+          <div class="output" id="rxOut">Matches will appear here...</div>
+        </section>
+
+        <section data-pane="timestamp" class="hidden">
+          <h2>Timestamp Converter</h2>
+          <p class="sub">Convert Unix seconds/milliseconds to ISO date and back.</p>
+          <div class="row field">
+            <div class="grow"><label>Unix Timestamp</label><input type="text" id="tsIn" placeholder="1735689600" /></div>
+            <button class="btn btn-primary" onclick="tsToDate()">To Date</button>
+            <button class="btn" onclick="tsNow()">Use Now</button>
+          </div>
+          <div class="row field">
+            <div class="grow"><label>Date String (ISO / readable)</label><input type="text" id="dateIn" placeholder="2026-12-31T15:45:00Z" /></div>
+            <button class="btn" onclick="dateToTs()">To Unix</button>
+          </div>
+          <div class="output" id="tsOut">Result will appear here...</div>
+        </section>
+
+        <section data-pane="color" class="hidden">
+          <h2>Color Converter (HEX / RGB / HSL)</h2>
+          <p class="sub">Convert colors and preview swatch live.</p>
+          <div class="row field">
+            <div class="grow"><label>HEX Color</label><input type="text" id="hexIn" value="#7c5cff" oninput="convertColor()" /></div>
+            <input type="color" id="colorPicker" value="#7c5cff" style="height:42px;width:64px;border:none;background:none;cursor:pointer;" oninput="document.getElementById('hexIn').value=this.value;convertColor();" />
+          </div>
+          <div id="swatch" style="height:64px;border-radius:12px;border:1px solid var(--border);margin-bottom:10px;background:#7c5cff;"></div>
+          <div class="output" id="colorOut"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      ["json", "JSON Formatter"],
+      ["base64", "Base64 Encode/Decode"],
+      ["url", "URL Encode/Decode"],
+      ["jwt", "JWT Decoder"],
+      ["hash", "SHA Hash Generator"],
+      ["uuid", "UUID v4 Generator"],
+      ["password", "Password Generator"],
+      ["regex", "Regex Tester"],
+      ["timestamp", "Timestamp Converter"],
+      ["color", "Color Converter"]
+    ];
+    const menu = document.getElementById("toolMenu");
+    function showPane(id) {
+      document.querySelectorAll("[data-pane]").forEach(el => el.classList.toggle("hidden", el.dataset.pane !== id));
+      menu.querySelectorAll(".side-item").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+      history.replaceState(null, "", "#" + id);
+    }
+    menu.innerHTML = ITEMS.map(([id, label]) => `<button class="side-item" data-id="${id}">${label}</button>`).join("");
+    menu.querySelectorAll(".side-item").forEach(b => b.onclick = () => showPane(b.dataset.id));
+    showPane(ITEMS.some(([id]) => "#" + id === location.hash) ? location.hash.slice(1) : "json");
+
+    function copyEl(id) {
+      const txt = document.getElementById(id).textContent || "";
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    }
+    function formatJson(spaces) {
+      try {
+        const obj = JSON.parse(document.getElementById("jsonIn").value);
+        document.getElementById("jsonOut").textContent = JSON.stringify(obj, null, spaces);
+      } catch (e) { document.getElementById("jsonOut").textContent = "Invalid JSON: " + e.message; }
+    }
+    function b64Encode() {
+      try {
+        const bytes = new TextEncoder().encode(document.getElementById("b64In").value);
+        let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+        document.getElementById("b64Out").textContent = btoa(bin);
+      } catch (e) { document.getElementById("b64Out").textContent = "Error: " + e.message; }
+    }
+    function b64Decode() {
+      try {
+        const bin = atob(document.getElementById("b64In").value.trim());
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        document.getElementById("b64Out").textContent = new TextDecoder().decode(bytes);
+      } catch (e) { document.getElementById("b64Out").textContent = "Invalid Base64: " + e.message; }
+    }
+    function urlAct(mode) {
+      const v = document.getElementById("urlIn").value;
+      try {
+        document.getElementById("urlOut").textContent = mode === "enc" ? encodeURIComponent(v) : decodeURIComponent(v);
+      } catch (e) { document.getElementById("urlOut").textContent = "Error: " + e.message; }
+    }
+    function decodeJwt() {
+      const raw = document.getElementById("jwtIn").value.trim();
+      const parts = raw.split(".");
+      if (parts.length < 2) { document.getElementById("jwtOut").textContent = "Invalid JWT format (expected 3 dot-separated parts)."; return; }
+      const dec = s => JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")));
+      try {
+        const header = dec(parts[0]), payload = dec(parts[1]);
+        const expNote = payload.exp ? ("\nExpiry: " + new Date(payload.exp * 1000).toISOString() + (payload.exp * 1000 < Date.now() ? " (EXPIRED)" : " (VALID)")) : "";
+        document.getElementById("jwtOut").textContent = "HEADER:\n" + JSON.stringify(header, null, 2) + "\n\nPAYLOAD:\n" + JSON.stringify(payload, null, 2) + expNote;
+      } catch (e) { document.getElementById("jwtOut").textContent = "Decode error: " + e.message; }
+    }
+    async function makeHash(alg) {
+      try {
+        const data = new TextEncoder().encode(document.getElementById("hashIn").value);
+        const buf = await crypto.subtle.digest(alg, data);
+        const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+        document.getElementById("hashOut").textContent = alg + ":\n" + hex;
+      } catch (e) { document.getElementById("hashOut").textContent = "Error: " + e.message; }
+    }
+    function genUuids() {
+      const n = Math.max(1, Math.min(50, parseInt(document.getElementById("uuidCount").value || "1", 10)));
+      const out = [];
+      for (let i = 0; i < n; i++) out.push(crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }));
+      document.getElementById("uuidOut").textContent = out.join("\n");
+    }
+    function genPassword() {
+      const len = Math.max(6, Math.min(128, parseInt(document.getElementById("pwLen").value || "16", 10)));
+      let pool = "abcdefghijklmnopqrstuvwxyz";
+      if (document.getElementById("pwUpper").checked) pool += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      if (document.getElementById("pwNum").checked) pool += "0123456789";
+      if (document.getElementById("pwSym").checked) pool += "!@#$%^&*()-_=+[]{};:,.?";
+      const arr = new Uint32Array(len); crypto.getRandomValues(arr);
+      let pw = ""; for (let i = 0; i < len; i++) pw += pool[arr[i] % pool.length];
+      const entropy = Math.round(len * Math.log2(pool.length));
+      document.getElementById("pwOut").textContent = pw + "\n\nStrength: ~" + entropy + " bits entropy";
+    }
+    function testRegex() {
+      try {
+        const rx = new RegExp(document.getElementById("rxPat").value, document.getElementById("rxFlags").value || "g");
+        const txt = document.getElementById("rxText").value;
+        const matches = [...txt.matchAll(rx.flags.includes("g") ? rx : new RegExp(rx.source, rx.flags + "g"))].map(m => m[0]);
+        document.getElementById("rxOut").textContent = matches.length ? ("Found " + matches.length + " match(es):\n" + matches.join("\n")) : "No matches found.";
+      } catch (e) { document.getElementById("rxOut").textContent = "Regex error: " + e.message; }
+    }
+    function tsNow() {
+      document.getElementById("tsIn").value = Math.floor(Date.now() / 1000);
+      tsToDate();
+    }
+    function tsToDate() {
+      const raw = document.getElementById("tsIn").value.trim();
+      const num = Number(raw);
+      if (isNaN(num)) { document.getElementById("tsOut").textContent = "Enter a valid number."; return; }
+      const ms = raw.length > 11 ? num : num * 1000;
+      const d = new Date(ms);
+      document.getElementById("tsOut").textContent = "UTC: " + d.toUTCString() + "\nISO: " + d.toISOString() + "\nLocal: " + d.toString();
+    }
+    function dateToTs() {
+      const d = new Date(document.getElementById("dateIn").value.trim());
+      if (isNaN(d.getTime())) { document.getElementById("tsOut").textContent = "Invalid date string."; return; }
+      document.getElementById("tsOut").textContent = "Seconds: " + Math.floor(d.getTime() / 1000) + "\nMilliseconds: " + d.getTime();
+    }
+    function convertColor() {
+      let hex = document.getElementById("hexIn").value.trim().replace("#", "");
+      if (hex.length === 3) hex = hex.split("").map(c => c + c).join("");
+      if (!/^[0-9a-fA-F]{6}$/.test(hex)) { document.getElementById("colorOut").textContent = "Enter a valid 3 or 6 digit HEX code."; return; }
+      const r = parseInt(hex.slice(0, 2), 16), g = parseInt(hex.slice(2, 4), 16), b = parseInt(hex.slice(4, 6), 16);
+      const rn = r / 255, gn = g / 255, bn = b / 255, max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn), d = max - min;
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (d !== 0) {
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+        else if (max === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        h /= 6;
+      }
+      document.getElementById("swatch").style.background = "#" + hex;
+      document.getElementById("colorPicker").value = "#" + hex;
+      document.getElementById("colorOut").textContent = `HEX: #${hex.toUpperCase()}\nRGB: rgb(${r}, ${g}, ${b})\nHSL: hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+    }
+    convertColor();
+  </script>
+</body>
+</html>

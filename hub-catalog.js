@@ -1,0 +1,75 @@
+// SplitCraft All-in-One Studio Catalog (v2.0)
+// Single source of truth for categories, live tools, and queued roadmap batches.
+// Every "live" entry opens a real, working 100% browser-side tool.
+
+window.STUDIO_CATEGORIES = [
+  { id: "all", name: "All Categories", icon: "🎮", totalTarget: 796 },
+  { id: "image", name: "Image Studio", icon: "🖼️", totalTarget: 122 },
+  { id: "dev", name: "Dev Studio", icon: "💻", totalTarget: 97 },
+  { id: "text", name: "Text & Productivity", icon: "⚡", totalTarget: 110 },
+  { id: "math", name: "Math & Finance", icon: "📐", totalTarget: 93 },
+  { id: "pdf", name: "PDF Studio", icon: "📄", totalTarget: 74 },
+  { id: "audio", name: "Audio Studio", icon: "🎵", totalTarget: 54 },
+  { id: "video", name: "Video Studio", icon: "🎬", totalTarget: 53 },
+  { id: "physics", name: "Physics & Sims", icon: "⚛️", totalTarget: 196 },
+  { id: "chemistry", name: "Chemistry Lab", icon: "🧪", totalTarget: 70 }
+];
+
+window.STUDIO_TOOLS = [
+  // IMAGE STUDIO (10 LIVE in index.html)
+  { id: "img-splitter", cat: "image", name: "Image Splitter Pro", desc: "Split photos into custom grids (2x2, 3x3, 4x4, 1x3, custom) and export ZIP/PDF.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-resizer", cat: "image", name: "Image Resizer", desc: "Resize images by px or percentage with aspect ratio lock.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-compressor", cat: "image", name: "Image Compressor", desc: "Shrink JPG, PNG, and WebP sizes directly in your browser.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-crop-avatar", cat: "image", name: "Crop & Circle Avatar", desc: "Square/ratio cropper plus crisp circular profile avatar export.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-rotate-border", cat: "image", name: "Rotate, Border & Shadow", desc: "Rotate, flip, add clean borders, rounded corners, and shadows.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-collage", cat: "image", name: "Merge & Collage Grid", desc: "Combine multiple images into a neat horizontal, vertical, or grid collage.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-watermark", cat: "image", name: "Add Text & Watermark", desc: "Stamp custom text overlays and tiled watermarks on photos.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-pixel-art", cat: "image", name: "Pixel Art & Halftone", desc: "Turn images into retro pixel art or dot halftone posters.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-dpi-calc", cat: "image", name: "Aspect Ratio & DPI Calc", desc: "Calculate exact aspect ratios, print sizes, and DPI scaling.", url: "index.html", status: "live", tag: "v1.0" },
+  { id: "img-metadata", cat: "image", name: "Metadata Inspector & Stripper", desc: "Inspect file details and export clean images without EXIF metadata.", url: "index.html", status: "live", tag: "v1.0" },
+
+  // DEV STUDIO (10 LIVE in tools/dev-studio.html)
+  { id: "dev-json", cat: "dev", name: "JSON Formatter & Validator", desc: "Pretty print, minify, validate, and copy JSON instantly.", url: "tools/dev-studio.html#json", status: "live", tag: "v2.0" },
+  { id: "dev-base64", cat: "dev", name: "Base64 Encode / Decode", desc: "UTF-8 safe Base64 encoder and decoder.", url: "tools/dev-studio.html#base64", status: "live", tag: "v2.0" },
+  { id: "dev-url", cat: "dev", name: "URL Encode / Decode", desc: "Encode or decode query parameters and full URLs.", url: "tools/dev-studio.html#url", status: "live", tag: "v2.0" },
+  { id: "dev-jwt", cat: "dev", name: "JWT Decoder", desc: "Inspect JWT header, payload JSON, and expiry status locally.", url: "tools/dev-studio.html#jwt", status: "live", tag: "v2.0" },
+  { id: "dev-hash", cat: "dev", name: "SHA-256 / SHA-1 Hash", desc: "Generate cryptographic hashes via Web Crypto API.", url: "tools/dev-studio.html#hash", status: "live", tag: "v2.0" },
+  { id: "dev-uuid", cat: "dev", name: "UUID v4 Generator", desc: "Generate 1 to 20 random UUIDs with one-click copy.", url: "tools/dev-studio.html#uuid", status: "live", tag: "v2.0" },
+  { id: "dev-password", cat: "dev", name: "Password Generator", desc: "Strong random passwords with custom length and strength meter.", url: "tools/dev-studio.html#password", status: "live", tag: "v2.0" },
+  { id: "dev-regex", cat: "dev", name: "Regex Live Tester", desc: "Test regular expressions with flags and inspect all matches.", url: "tools/dev-studio.html#regex", status: "live", tag: "v2.0" },
+  { id: "dev-timestamp", cat: "dev", name: "Timestamp Converter", desc: "Convert Unix timestamps to readable local/UTC dates and back.", url: "tools/dev-studio.html#timestamp", status: "live", tag: "v2.0" },
+  { id: "dev-color", cat: "dev", name: "Color Converter (HEX/RGB/HSL)", desc: "Live color swatch and instant conversion between HEX, RGB, and HSL.", url: "tools/dev-studio.html#color", status: "live", tag: "v2.0" },
+
+  // TEXT & PRODUCTIVITY (10 LIVE in tools/text-productivity.html)
+  { id: "txt-counter", cat: "text", name: "Word & Character Counter", desc: "Counts words, chars, sentences, paragraphs, and reading time.", url: "tools/text-productivity.html#counter", status: "live", tag: "v2.0" },
+  { id: "txt-case", cat: "text", name: "Case Converter", desc: "Switch between UPPER, lower, Title, camelCase, snake_case, kebab-case.", url: "tools/text-productivity.html#case", status: "live", tag: "v2.0" },
+  { id: "txt-diff", cat: "text", name: "Text Diff Checker", desc: "Compare two texts line by line and spot added or removed lines.", url: "tools/text-productivity.html#diff", status: "live", tag: "v2.0" },
+  { id: "txt-sort", cat: "text", name: "Sort, Dedupe & Clean Lines", desc: "Sort A-Z/Z-A, remove duplicates, trim whitespace, drop blank lines.", url: "tools/text-productivity.html#sort", status: "live", tag: "v2.0" },
+  { id: "txt-replace", cat: "text", name: "Find & Replace", desc: "Bulk replace text or regex patterns with match count.", url: "tools/text-productivity.html#replace", status: "live", tag: "v2.0" },
+  { id: "txt-markdown", cat: "text", name: "Markdown Live Preview", desc: "Write Markdown and see clean rendered HTML side by side.", url: "tools/text-productivity.html#markdown", status: "live", tag: "v2.0" },
+  { id: "txt-qr", cat: "text", name: "QR Code Generator", desc: "Create downloadable QR codes for links, text, or Wi-Fi.", url: "tools/text-productivity.html#qr", status: "live", tag: "v2.0" },
+  { id: "txt-timer", cat: "text", name: "Stopwatch & Timer", desc: "Lap stopwatch plus countdown timer with instant sound alert.", url: "tools/text-productivity.html#timer", status: "live", tag: "v2.0" },
+  { id: "txt-wheel", cat: "text", name: "Random Name Picker Wheel", desc: "Spin an animated canvas wheel to pick a fair winner.", url: "tools/text-productivity.html#wheel", status: "live", tag: "v2.0" },
+  { id: "txt-slug", cat: "text", name: "Slug & Word Frequency", desc: "Generate SEO URL slugs and inspect top repeated words.", url: "tools/text-productivity.html#slug", status: "live", tag: "v2.0" },
+
+  // MATH, FINANCE & SCIENCE (10 LIVE in tools/math-science.html)
+  { id: "math-calc", cat: "math", name: "Scientific Calculator", desc: "Quick arithmetic, powers, roots, trig, logs, and constants.", url: "tools/math-science.html#calc", status: "live", tag: "v2.0" },
+  { id: "math-percent", cat: "math", name: "Percentage & Discount Calc", desc: "Calculate discounts, tax, % change, and X% of Y.", url: "tools/math-science.html#percent", status: "live", tag: "v2.0" },
+  { id: "math-emi", cat: "math", name: "EMI / Loan Calculator", desc: "Monthly EMI, total interest, and total payable breakdown.", url: "tools/math-science.html#emi", status: "live", tag: "v2.0" },
+  { id: "math-sip", cat: "math", name: "SIP & Compound Interest", desc: "Estimate wealth growth for monthly SIP or lump sum compounding.", url: "tools/math-science.html#sip", status: "live", tag: "v2.0" },
+  { id: "math-quad", cat: "math", name: "Quadratic Equation Solver", desc: "Solve ax² + bx + c = 0 with discriminant and step-by-step roots.", url: "tools/math-science.html#quad", status: "live", tag: "v2.0" },
+  { id: "math-fraction", cat: "math", name: "Fraction Simplifier & GCD/LCM", desc: "Simplify fractions and compute GCD and LCM instantly.", url: "tools/math-science.html#fraction", status: "live", tag: "v2.0" },
+  { id: "math-bmi", cat: "math", name: "BMI & BMR Calculator", desc: "Body mass index category and daily calorie estimate.", url: "tools/math-science.html#bmi", status: "live", tag: "v2.0" },
+  { id: "math-unit", cat: "math", name: "Unit Converter", desc: "Convert Length, Weight, Temperature, Data Storage, and Speed.", url: "tools/math-science.html#unit", status: "live", tag: "v2.0" },
+  { id: "math-base", cat: "math", name: "Number Base Converter", desc: "Convert between Binary, Octal, Decimal, and Hexadecimal.", url: "tools/math-science.html#base", status: "live", tag: "v2.0" },
+  { id: "math-date", cat: "math", name: "Age & Date Difference", desc: "Exact years, months, days between any two dates.", url: "tools/math-science.html#date", status: "live", tag: "v2.0" },
+
+  // QUEUED BATCHES (ROADMAP FOR PALLY PRs)
+  { id: "q-img-grid-v11", cat: "image", name: "Grid Maker v1.1 (Gap + Crop)", desc: "Draggable crop border, 0-200px gaps, 3x1/2x3/3x2 presets, photo-full.jpg.", url: "ROADMAP.md", status: "queued", tag: "Batch 1" },
+  { id: "q-img-batch", cat: "image", name: "Batch Image Tools (110+ more)", desc: "Color transfer, line art extractor, jigsaw maker, seal extractor, HEIC/SVG.", url: "ROADMAP.md", status: "queued", tag: "Batch 2" },
+  { id: "q-pdf-pack", cat: "pdf", name: "PDF Studio Pack (74 tools)", desc: "Merge, split, rotate, PDF to image, compress, deskew, watermark via pdf-lib/PDF.js.", url: "ROADMAP.md", status: "queued", tag: "Batch 3" },
+  { id: "q-audio-pack", cat: "audio", name: "Audio Studio Pack (54 tools)", desc: "Trim, merge, convert, volume/speed, BPM detector, tone/metronome via Web Audio/WASM.", url: "ROADMAP.md", status: "queued", tag: "Batch 4" },
+  { id: "q-video-pack", cat: "video", name: "Video Studio Pack (53 tools)", desc: "Trim, compress, video to GIF, compare, slideshow maker via FFmpeg.wasm.", url: "ROADMAP.md", status: "queued", tag: "Batch 5" },
+  { id: "q-physics-pack", cat: "physics", name: "Physics Sims Pack (196 tools)", desc: "Optics ray diagram, projectile motion, pendulum, oscilloscope, formula solvers.", url: "ROADMAP.md", status: "queued", tag: "Batch 6" },
+  { id: "q-chem-pack", cat: "chemistry", name: "Chemistry Lab Pack (70 tools)", desc: "Equation balancer, molar mass, periodic table, pH & titration calculators.", url: "ROADMAP.md", status: "queued", tag: "Batch 7" }
+];

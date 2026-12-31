@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SplitCraft Studio Hub | All-in-One Browser Tools</title>
+  <link rel="stylesheet" href="hub-styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="hub.html">
+        <span>SplitCraft Studio</span>
+        <span class="brand-badge">v2.0 HUB</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="index.html">🖼️ Image (10)</a>
+        <a class="nav-btn" href="tools/dev-studio.html">💻 Dev (10)</a>
+        <a class="nav-btn" href="tools/text-productivity.html">⚡ Text (10)</a>
+        <a class="nav-btn" href="tools/math-science.html">📐 Math (10)</a>
+        <a class="nav-btn" href="ROADMAP.md">🗺️ Roadmap</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>All-in-One Browser Studio</h1>
+        <p>100% local, zero uploads, zero sign-up. Explore <strong>40 live tools</strong> right now across Image, Dev, Text, Productivity, Math &amp; Finance, plus the modular roadmap to scale toward 796+ tools.</p>
+        <div class="row" style="margin-top: 14px;">
+          <a class="btn btn-primary" href="index.html">Launch Image Studio</a>
+          <button class="btn" id="randomToolBtn">🎲 Random Live Tool</button>
+          <button class="btn btn-ghost" id="favOnlyBtn">⭐ Favorites Only</button>
+        </div>
+      </div>
+      <div class="xp-box">
+        <div class="xp-top">
+          <span>Explorer Progress</span>
+          <span class="xp-level" id="xpLevel">Level 1</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+        <div class="xp-stats">
+          <span id="xpExplored">0 / 40 explored</span>
+          <span id="xpFavs">0 pinned</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <input class="search-input" id="searchInput" type="text" placeholder="Search tools... (press Ctrl+K)" />
+      </div>
+      <button class="btn" id="liveOnlyBtn">✅ Live Only</button>
+    </div>
+
+    <div class="chips" id="categoryChips"></div>
+
+    <section class="cat-summary" id="categorySummary"></section>
+
+    <section class="grid" id="toolGrid"></section>
+  </div>
+
+  <script src="hub-catalog.js"></script>
+  <script>
+    (function () {
+      const LS_EXP = "sc_explored_v2";
+      const LS_FAV = "sc_favs_v2";
+
+      let activeCat = "all";
+      let liveOnly = false;
+      let favOnly = false;
+
+      const readSet = (k) => {
+        try { return new Set(JSON.parse(localStorage.getItem(k) || "[]")); }
+        catch { return new Set(); }
+      };
+      const saveSet = (k, s) => {
+        try { localStorage.setItem(k, JSON.stringify([...s])); } catch {}
+      };
+
+      const explored = readSet(LS_EXP);
+      const favs = readSet(LS_FAV);
+
+      const tools = window.STUDIO_TOOLS || [];
+      const cats = window.STUDIO_CATEGORIES || [];
+      const liveTools = tools.filter((t) => t.status === "live");
+
+      function updateXP() {
+        const count = liveTools.filter((t) => explored.has(t.id)).length;
+        const pct = Math.min(100, Math.round((count / Math.max(1, liveTools.length)) * 100));
+        const lvl = 1 + Math.floor(count / 5);
+        document.getElementById("xpLevel").textContent = "Level " + lvl;
+        document.getElementById("xpFill").style.width = pct + "%";
+        document.getElementById("xpExplored").textContent = count + " / " + liveTools.length + " explored";
+        document.getElementById("xpFavs").textContent = favs.size + " pinned";
+      }
+
+      function renderChips() {
+        const wrap = document.getElementById("categoryChips");
+        wrap.innerHTML = cats.map((c) => {
+          const active = c.id === activeCat ? "active" : "";
+          return `<button class="chip ${active}" data-cat="${c.id}">${c.icon} ${c.name}</button>`;
+        }).join("");
+        wrap.querySelectorAll(".chip").forEach((btn) => {
+          btn.onclick = () => {
+            activeCat = btn.dataset.cat;
+            renderAll();
+          };
+        });
+      }
+
+      function renderSummary() {
+        const wrap = document.getElementById("categorySummary");
+        wrap.innerHTML = cats.filter((c) => c.id !== "all").map((c) => {
+          const liveCount = tools.filter((t) => t.cat === c.id && t.status === "live").length;
+          return `
+            <div class="cat-card" data-cat="${c.id}">
+              <div class="cat-name">${c.icon} ${c.name}</div>
+              <div class="cat-meta">${liveCount} live · ${c.totalTarget} target</div>
+            </div>
+          `;
+        }).join("");
+        wrap.querySelectorAll(".cat-card").forEach((card) => {
+          card.onclick = () => {
+            activeCat = card.dataset.cat;
+            renderAll();
+            document.getElementById("toolGrid").scrollIntoView({ behavior: "smooth" });
+          };
+        });
+      }
+
+      function renderTools() {
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        const filtered = tools.filter((t) => {
+          if (activeCat !== "all" && t.cat !== activeCat) return false;
+          if (liveOnly && t.status !== "live") return false;
+          if (favOnly && !favs.has(t.id)) return false;
+          if (q && !(t.name + " " + t.desc + " " + t.cat + " " + t.tag).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const grid = document.getElementById("toolGrid");
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">No tools matched your filter. Try clearing search or category.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((t) => {
+          const isFav = favs.has(t.id);
+          const isLive = t.status === "live";
+          return `
+            <article class="tool-card">
+              <div>
+                <div class="tool-head">
+                  <div class="tool-title">${t.name}</div>
+                  <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${t.id}" title="Pin tool">${isFav ? "★" : "☆"}</button>
+                </div>
+                <p class="tool-desc">${t.desc}</p>
+              </div>
+              <div class="tool-foot">
+                <span class="badge ${isLive ? "badge-live" : "badge-queued"}">${isLive ? "LIVE · " + t.tag : t.tag}</span>
+                <a class="btn ${isLive ? "btn-primary" : ""}" href="${t.url}" data-open="${t.id}">${isLive ? "Open →" : "Roadmap"}</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-fav]").forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.dataset.fav;
+            if (favs.has(id)) favs.delete(id); else favs.add(id);
+            saveSet(LS_FAV, favs);
+            updateXP();
+            renderTools();
+          };
+        });
+
+        grid.querySelectorAll("[data-open]").forEach((a) => {
+          a.onclick = () => {
+            explored.add(a.dataset.open);
+            saveSet(LS_EXP, explored);
+            updateXP();
+          };
+        });
+      }
+
+      function renderAll() {
+        renderChips();
+        renderSummary();
+        renderTools();
+        updateXP();
+      }
+
+      document.getElementById("searchInput").addEventListener("input", renderTools);
+      document.getElementById("liveOnlyBtn").onclick = (e) => {
+        liveOnly = !liveOnly;
+        e.target.classList.toggle("btn-primary", liveOnly);
+        renderTools();
+      };
+      document.getElementById("favOnlyBtn").onclick = (e) => {
+        favOnly = !favOnly;
+        e.target.classList.toggle("btn-primary", favOnly);
+        renderTools();
+      };
+      document.getElementById("randomToolBtn").onclick = () => {
+        const pick = liveTools[Math.floor(Math.random() * liveTools.length)];
+        if (pick) {
+          explored.add(pick.id);
+          saveSet(LS_EXP, explored);
+          window.location.href = pick.url;
+        }
+      };
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          document.getElementById("searchInput").focus();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

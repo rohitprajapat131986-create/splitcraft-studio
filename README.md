@@ -1,33 +1,30 @@
-# SplitCraft Studio
+# SplitCraft Studio v2.0 — All-in-One Browser Studio
 
-**100% browser-side Image Splitter Pro & Creator Image Toolkit.**  
-Zero backend · Zero uploads · Zero ads · Unlimited free runs.
+A fast, 100% browser-side, zero-backend **All-in-One Studio Hub** with a game-style launcher UI (`Ctrl+K` quick search, favorites, category cards, random tool launcher, and `localStorage` XP/level explorer tracker).
 
-Live URL (once GitHub Pages is enabled on `main` / `/root`):  
-`https://rohitprajapat131986-create.github.io/splitcraft-studio/`
+## Live Modules (40 Working Tools)
 
-## Included Tools
-1. **Image Splitter Pro**
-   - Single or batch upload (up to 50 images: PNG, JPG, WebP, GIF, BMP, SVG) + built-in demo scene
-   - Custom grid (any columns × rows) + presets (`2×2`, `3×3 IG`, `4×4`, `1×3 Carousel`, `1×2`, `2×1`)
-   - Exact pixel size slicing (`width px` / `height px`)
-   - Interactive draggable red cut guides (mouse & touch) + preview zoom
-   - Reading order OR Instagram grid posting order (`Post #1` bottom-right first)
-   - PNG / JPG / WebP export with quality slider
-   - Individual download + Download All as ZIP (folder per image in batch mode)
-   - **Multi-sheet Poster PDF Maker** (`A4`, `A3`, `Letter`, upright/sideways, 1–10 sheets wide, optional 1 cm glue overlap, `A1/B2` labels, DPI check)
-2. **Image Resizer** — px / %, aspect lock, IG/YouTube/HD presets
-3. **Image Compressor** — live quality slider, WebP/JPG/PNG, before/after byte savings
-4. **Crop & Circle Avatar** — rectangle, rounded corners, transparent circle PNG
-5. **Rotate, Border & Shadow** — 90° turns, flips, opacity, frame color, drop shadow
-6. **Merge & Collage Grid** — horizontal strip, vertical stack, custom grid
-7. **Text & Watermark** — size, color, opacity, X/Y position, rotation
-8. **Pixel Art & Halftone** — mosaic pixelation & comic halftone dot matrix
-9. **Aspect Ratio & DPI Calculator** — exact GCD ratio & print dimensions in cm/in
-10. **Metadata Inspector & Stripper** — inspect image specs & export a clean EXIF-free copy
+- **Studio Game Hub:** [`hub.html`](hub.html) — Central launcher for all live tools and queued roadmap batches
+- **Image Studio (10 live v1.0 tools):** [`index.html`](index.html) — Image Splitter Pro, Resizer, Compressor, Crop & Circle Avatar, Rotate/Border/Shadow, Collage Grid, Watermark, Pixel Art & Halftone, Aspect Ratio & DPI Calc, Metadata Inspector/Stripper
+- **Dev Studio (10 live v2.0 tools):** [`tools/dev-studio.html`](tools/dev-studio.html) — JSON, Base64, URL, JWT, SHA-256/SHA-1, UUID v4, Password Generator, Regex Tester, Timestamp, Color Converter
+- **Text & Productivity (10 live v2.0 tools):** [`tools/text-productivity.html`](tools/text-productivity.html) — Word Counter, Case Converter, Diff Checker, Sort/Dedupe, Find & Replace, Markdown Preview, QR Code Generator, Stopwatch & Timer, Picker Wheel, Slug & Word Frequency
+- **Math, Finance & Science (10 live v2.0 tools):** [`tools/math-science.html`](tools/math-science.html) — Scientific Calculator, Percentage/Discount, EMI/Loan, SIP & Compound Interest, Quadratic Solver, Fraction/GCD/LCM, BMI & BMR, Unit Converter, Number Base Converter, Age & Date Difference
+
+## Roadmap (750+ More Tools Queued)
+
+See [`ROADMAP.md`](ROADMAP.md) for the modular batch-by-batch build plan across all 9 categories (`Image`, `PDF`, `Audio`, `Video`, `Dev`, `Text & Productivity`, `Math & Finance`, `Physics & Sims`, `Chemistry Lab`).
+
+## Run Locally or via GitHub Pages
+
+- No build step or backend required. Open `hub.html` (or `index.html`) directly in any modern browser.
+- **GitHub Pages:** Enable `Settings -> Pages -> Deploy from branch: main / (root)`, then visit:
+  - `https://rohitprajapat131986-create.github.io/splitcraft-studio/hub.html`
+  - `https://rohitprajapat131986-create.github.io/splitcraft-studio/`
 
 ## Privacy
-All processing runs locally in your browser using HTML5 Canvas, JSZip, and jsPDF. Your images never leave your device.
+
+Everything runs locally in your browser. Zero uploads, zero servers, zero tracking.
 
 ## License
-MIT
+
+MIT — see [`LICENSE`](LICENSE).

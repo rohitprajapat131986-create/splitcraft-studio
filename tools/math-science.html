@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math, Finance &amp; Science Studio (10 Tools) | SplitCraft Studio</title>
+  <link rel="stylesheet" href="../hub-styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="../hub.html"><span>SplitCraft Studio</span><span class="brand-badge">MATH · 10</span></a>
+      <nav class="nav-links">
+        <a class="nav-btn" href="../hub.html">🎮 Hub</a>
+        <a class="nav-btn" href="../index.html">🖼️ Image</a>
+        <a class="nav-btn" href="dev-studio.html">💻 Dev</a>
+        <a class="nav-btn" href="text-productivity.html">⚡ Text</a>
+        <a class="nav-btn active" href="math-science.html">📐 Math</a>
+      </nav>
+    </header>
+
+    <div class="studio-layout">
+      <aside class="sidebar" id="toolMenu"></aside>
+      <main class="panel">
+        <section data-pane="calc">
+          <h2>Scientific Calculator</h2>
+          <p class="sub">Supports +, -, *, /, ^, (), sqrt(), sin(), cos(), tan(), log(), ln(), pi, e.</p>
+          <div class="row field">
+            <div class="grow"><input type="text" id="calcIn" placeholder="sqrt(144) + 2^5 * 3" /></div>
+            <button class="btn btn-primary" onclick="runCalc()">Calculate</button>
+          </div>
+          <div class="output" id="calcOut">Result appears here...</div>
+        </section>
+
+        <section data-pane="percent" class="hidden">
+          <h2>Percentage &amp; Discount Calculator</h2>
+          <p class="sub">Quick discount, tax, and X% of Y calculations.</p>
+          <div class="row field">
+            <div class="grow"><label>Base Value / Price</label><input type="number" id="pctBase" value="1000" /></div>
+            <div class="grow"><label>Percentage (%)</label><input type="number" id="pctRate" value="18" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="runPct()">Compute</button>
+          <div class="output" id="pctOut">Results appear here...</div>
+        </section>
+
+        <section data-pane="emi" class="hidden">
+          <h2>EMI / Loan Calculator</h2>
+          <p class="sub">Monthly EMI, total interest, and total repayment.</p>
+          <div class="row field">
+            <div class="grow"><label>Loan Amount</label><input type="number" id="emiP" value="500000" /></div>
+            <div class="grow"><label>Annual Rate (%)</label><input type="number" id="emiR" value="9.5" step="0.1" /></div>
+            <div class="grow"><label>Tenure (Months)</label><input type="number" id="emiN" value="60" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="runEmi()">Calculate EMI</button>
+          <div class="output" id="emiOut">EMI breakdown appears here...</div>
+        </section>
+
+        <section data-pane="sip" class="hidden">
+          <h2>SIP &amp; Compound Interest</h2>
+          <p class="sub">Estimate future value of monthly SIP contributions.</p>
+          <div class="row field">
+            <div class="grow"><label>Monthly SIP</label><input type="number" id="sipAmt" value="5000" /></div>
+            <div class="grow"><label>Expected Return (% / yr)</label><input type="number" id="sipRate" value="12" step="0.1" /></div>
+            <div class="grow"><label>Years</label><input type="number" id="sipYrs" value="10" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="runSip()">Calculate SIP</button>
+          <div class="output" id="sipOut">Projection appears here...</div>
+        </section>
+
+        <section data-pane="quad" class="hidden">
+          <h2>Quadratic Equation Solver</h2>
+          <p class="sub">Solve ax² + bx + c = 0 with discriminant and roots.</p>
+          <div class="row field">
+            <div class="grow"><label>a</label><input type="number" id="qa" value="1" /></div>
+            <div class="grow"><label>b</label><input type="number" id="qb" value="-5" /></div>
+            <div class="grow"><label>c</label><input type="number" id="qc" value="6" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="runQuad()">Solve</button>
+          <div class="output" id="quadOut">Roots appear here...</div>
+        </section>
+
+        <section data-pane="fraction" class="hidden">
+          <h2>Fraction Simplifier &amp; GCD / LCM</h2>
+          <p class="sub">Reduce any fraction to lowest terms.</p>
+          <div class="row field">
+            <div class="grow"><label>Numerator (A)</label><input type="number" id="frA" value="48" /></div>
+            <div class="grow"><label>Denominator (B)</label><input type="number" id="frB" value="180" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="runFrac()">Simplify</button>
+          <div class="output" id="fracOut">Result appears here...</div>
+        </section>
+
+        <section data-pane="bmi" class="hidden">
+          <h2>BMI &amp; BMR Calculator</h2>
+          <p class="sub">Check BMI category and estimated daily resting calories.</p>
+          <div class="row field">
+            <div class="grow"><label>Weight (kg)</label><input type="number" id="bmiW" value="68" /></div>
+            <div class="grow"><label>Height (cm)</label><input type="number" id="bmiH" value="175" /></div>
+            <div class="grow"><label>Age</label><input type="number" id="bmiAge" value="22" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="runBmi()">Calculate</button>
+          <div class="output" id="bmiOut">Result appears here...</div>
+        </section>
+
+        <section data-pane="unit" class="hidden">
+          <h2>Unit Converter</h2>
+          <p class="sub">Convert Length, Weight, Temperature, and Data sizes.</p>
+          <div class="row field">
+            <div class="grow"><label>Category</label>
+              <select id="uCat" onchange="populateUnits()">
+                <option value="len">Length (m/km/cm/ft/in)</option>
+                <option value="wt">Weight (kg/g/lb/oz)</option>
+                <option value="temp">Temperature (C/F/K)</option>
+                <option value="data">Data (B/KB/MB/GB)</option>
+              </select>
+            </div>
+            <div class="grow"><label>Value</label><input type="number" id="uVal" value="1" /></div>
+            <div class="grow"><label>From</label><select id="uFrom"></select></div>
+            <div class="grow"><label>To</label><select id="uTo"></select></div>
+          </div>
+          <button class="btn btn-primary" onclick="runUnit()">Convert</button>
+          <div class="output" id="unitOut">Converted value appears here...</div>
+        </section>
+
+        <section data-pane="base" class="hidden">
+          <h2>Number Base Converter</h2>
+          <p class="sub">Convert between Binary (2), Octal (8), Decimal (10), and Hex (16).</p>
+          <div class="row field">
+            <div class="grow"><label>Value</label><input type="text" id="baseVal" value="255" /></div>
+            <div class="grow"><label>From Base</label>
+              <select id="baseFrom"><option value="10">Decimal (10)</option><option value="2">Binary (2)</option><option value="8">Octal (8)</option><option value="16">Hex (16)</option></select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="runBase()">Convert All</button>
+          <div class="output" id="baseOut">Result appears here...</div>
+        </section>
+
+        <section data-pane="date" class="hidden">
+          <h2>Age &amp; Date Difference</h2>
+          <p class="sub">Find exact days and approximate years/months between two dates.</p>
+          <div class="row field">
+            <div class="grow"><label>Start Date</label><input type="date" id="d1" value="2004-01-01" /></div>
+            <div class="grow"><label>End Date</label><input type="date" id="d2" value="2026-12-31" /></div>
+          </div>
+          <button class="btn btn-primary" onclick="runDateDiff()">Calculate</button>
+          <div class="output" id="dateOut">Result appears here...</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      ["calc", "Scientific Calculator"],
+      ["percent", "Percentage & Discount"],
+      ["emi", "EMI / Loan Calc"],
+      ["sip", "SIP / Compound"],
+      ["quad", "Quadratic Solver"],
+      ["fraction", "Fraction & GCD/LCM"],
+      ["bmi", "BMI & BMR Calc"],
+      ["unit", "Unit Converter"],
+      ["base", "Base Converter"],
+      ["date", "Date Difference"]
+    ];
+    const menu = document.getElementById("toolMenu");
+    function showPane(id) {
+      document.querySelectorAll("[data-pane]").forEach(el => el.classList.toggle("hidden", el.dataset.pane !== id));
+      menu.querySelectorAll(".side-item").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+      history.replaceState(null, "", "#" + id);
+    }
+    menu.innerHTML = ITEMS.map(([id, label]) => `<button class="side-item" data-id="${id}">${label}</button>`).join("");
+    menu.querySelectorAll(".side-item").forEach(b => b.onclick = () => showPane(b.dataset.id));
+    showPane(ITEMS.some(([id]) => "#" + id === location.hash) ? location.hash.slice(1) : "calc");
+
+    function runCalc() {
+      let expr = document.getElementById("calcIn").value.trim();
+      if (!expr) return;
+      if (!/^[0-9+\-*/^().,\sA-Za-z]+$/.test(expr)) { document.getElementById("calcOut").textContent = "Unsupported characters."; return; }
+      expr = expr.replace(/\^/g, "**")
+        .replace(/\bpi\b/gi, "Math.PI")
+        .replace(/\be\b/g, "Math.E")
+        .replace(/\b(sqrt|sin|cos|tan|abs|log|floor|ceil|round)\b/gi, m => "Math." + (m.toLowerCase() === "log" ? "log10" : m.toLowerCase()))
+        .replace(/\bln\b/gi, "Math.log");
+      try {
+        const res = Function('"use strict"; return (' + expr + ')')();
+        document.getElementById("calcOut").textContent = String(res);
+      } catch (e) { document.getElementById("calcOut").textContent = "Syntax error: " + e.message; }
+    }
+    function runPct() {
+      const b = Number(document.getElementById("pctBase").value), r = Number(document.getElementById("pctRate").value);
+      const amt = (b * r) / 100;
+      document.getElementById("pctOut").textContent = `${r}% of ${b} = ${amt.toFixed(2)}\nAfter discount (-${r}%): ${(b - amt).toFixed(2)}\nAfter tax (+${r}%): ${(b + amt).toFixed(2)}`;
+    }
+    function runEmi() {
+      const P = Number(document.getElementById("emiP").value);
+      const r = Number(document.getElementById("emiR").value) / 12 / 100;
+      const n = Number(document.getElementById("emiN").value);
+      const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const total = emi * n, interest = total - P;
+      document.getElementById("emiOut").textContent = `Monthly EMI: ${emi.toFixed(2)}\nTotal Interest: ${interest.toFixed(2)}\nTotal Payable: ${total.toFixed(2)}`;
+    }
+    function runSip() {
+      const P = Number(document.getElementById("sipAmt").value);
+      const i = Number(document.getElementById("sipRate").value) / 12 / 100;
+      const n = Number(document.getElementById("sipYrs").value) * 12;
+      const fv = i === 0 ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+      const inv = P * n;
+      document.getElementById("sipOut").textContent = `Invested: ${inv.toFixed(2)}\nEst. Gains: ${(fv - inv).toFixed(2)}\nFuture Value: ${fv.toFixed(2)}`;
+    }
+    function runQuad() {
+      const a = Number(document.getElementById("qa").value), b = Number(document.getElementById("qb").value), c = Number(document.getElementById("qc").value);
+      if (a === 0) { document.getElementById("quadOut").textContent = "a cannot be 0 for a quadratic equation."; return; }
+      const D = b * b - 4 * a * c;
+      if (D > 0) document.getElementById("quadOut").textContent = `Discriminant D = ${D}\nReal roots:\nx1 = ${((-b + Math.sqrt(D)) / (2 * a)).toFixed(4)}\nx2 = ${((-b - Math.sqrt(D)) / (2 * a)).toFixed(4)}`;
+      else if (D === 0) document.getElementById("quadOut").textContent = `D = 0\nOne repeated root: x = ${(-b / (2 * a)).toFixed(4)}`;
+      else document.getElementById("quadOut").textContent = `D = ${D}\nComplex roots:\nx = ${(-b / (2 * a)).toFixed(4)} ± ${(Math.sqrt(-D) / (2 * a)).toFixed(4)}i`;
+    }
+    function gcd(a, b) { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); return b === 0 ? a : gcd(b, a % b); }
+    function runFrac() {
+      const a = Number(document.getElementById("frA").value), b = Number(document.getElementById("frB").value);
+      if (!b) { document.getElementById("fracOut").textContent = "Denominator cannot be 0."; return; }
+      const g = gcd(a, b), lcm = g ? Math.abs(a * b) / g : 0;
+      document.getElementById("fracOut").textContent = `Simplified: ${a/g} / ${b/g}\nGCD: ${g}\nLCM: ${lcm}\nDecimal: ${(a/b).toFixed(6)}`;
+    }
+    function runBmi() {
+      const w = Number(document.getElementById("bmiW").value), hCm = Number(document.getElementById("bmiH").value), age = Number(document.getElementById("bmiAge").value);
+      const hM = hCm / 100, bmi = w / (hM * hM);
+      const cat = bmi < 18.5 ? "Underweight" : bmi < 25 ? "Normal" : bmi < 30 ? "Overweight" : "Obese";
+      const bmr = 10 * w + 6.25 * hCm - 5 * age + 5;
+      document.getElementById("bmiOut").textContent = `BMI: ${bmi.toFixed(1)} (${cat})\nEst. BMR (Mifflin, male ref): ${Math.round(bmr)} kcal/day\nFemale ref: ${Math.round(bmr - 166)} kcal/day`;
+    }
+    const UNITS = {
+      len: { m: 1, km: 1000, cm: 0.01, ft: 0.3048, in: 0.0254 },
+      wt: { kg: 1, g: 0.001, lb: 0.453592, oz: 0.0283495 },
+      data: { B: 1, KB: 1024, MB: 1048576, GB: 1073741824 },
+      temp: { C: 1, F: 1, K: 1 }
+    };
+    function populateUnits() {
+      const cat = document.getElementById("uCat").value, keys = Object.keys(UNITS[cat]);
+      const opts = keys.map(k => `<option value="${k}">${k}</option>`).join("");
+      document.getElementById("uFrom").innerHTML = opts;
+      document.getElementById("uTo").innerHTML = opts;
+      document.getElementById("uTo").selectedIndex = Math.min(1, keys.length - 1);
+    }
+    function runUnit() {
+      const cat = document.getElementById("uCat").value, v = Number(document.getElementById("uVal").value);
+      const f = document.getElementById("uFrom").value, t = document.getElementById("uTo").value;
+      let res = 0;
+      if (cat === "temp") {
+        let c = f === "C" ? v : f === "F" ? (v - 32) * 5/9 : v - 273.15;
+        res = t === "C" ? c : t === "F" ? c * 9/5 + 32 : c + 273.15;
+      } else {
+        res = (v * UNITS[cat][f]) / UNITS[cat][t];
+      }
+      document.getElementById("unitOut").textContent = `${v} ${f} = ${res.toFixed(6).replace(/\.?0+$/, "")} ${t}`;
+    }
+    function runBase() {
+      const raw = document.getElementById("baseVal").value.trim(), from = Number(document.getElementById("baseFrom").value);
+      const n = parseInt(raw, from);
+      if (isNaN(n)) { document.getElementById("baseOut").textContent = "Invalid number for selected base."; return; }
+      document.getElementById("baseOut").textContent = `Binary (2):  ${n.toString(2)}\nOctal (8):   ${n.toString(8)}\nDecimal(10): ${n.toString(10)}\nHex (16):    ${n.toString(16).toUpperCase()}`;
+    }
+    function runDateDiff() {
+      const d1 = new Date(document.getElementById("d1").value), d2 = new Date(document.getElementById("d2").value);
+      if (isNaN(d1) || isNaN(d2)) { document.getElementById("dateOut").textContent = "Select two valid dates."; return; }
+      const days = Math.round(Math.abs(d2 - d1) / 86400000);
+      const yrs = Math.floor(days / 365.25), remM = Math.floor((days % 365.25) / 30.44), remD = Math.floor((days % 365.25) % 30.44);
+      document.getElementById("dateOut").textContent = `Exact days: ${days}\nApprox: ${yrs} years, ${remM} months, ${remD} days`;
+    }
+    populateUnits();
+  </script>
+</body>
+</html>
