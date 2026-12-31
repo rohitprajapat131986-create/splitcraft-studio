@@ -2,10 +2,12 @@
 
 Target: Grow **SplitCraft Studio** into a modular, 100% browser-side, zero-backend All-in-One Studio inspired by the full catalogs of `qilingtools.com/en` (796 tools across 9 categories) and `miniwebtool.com` (2,080+ tools).
 
-## Live Right Now: 40 Working Browser-Side Tools
+## Live Right Now: 69 Working Browser-Side Tools
 
 - **Game-Style Studio Hub (`hub.html`)** — `Ctrl+K` quick search, category chips, category summary cards, `Live Only` toggle, `Favorites Only` toggle, `Random Live Tool` launcher, and `localStorage` XP/Level explorer progress tracker.
-- **Image Studio (`index.html`, 10 live v1.0 tools)** — Image Splitter Pro, Image Resizer, Image Compressor, Crop & Circle Avatar, Rotate/Border/Shadow, Merge & Collage Grid, Add Text & Watermark, Pixel Art & Halftone, Aspect Ratio & DPI Calc, Metadata Inspector & Stripper.
+- **Image Studio (`index.html`, 10 live v1.0 tools + Grid Maker v1.1)** — Image Splitter Pro, Grid Maker v1.1 (draggable crop border, 0–200px gap fill with color/transparent, gap presets, `photo-full.jpg` in ZIP), Image Resizer, Image Compressor, Crop & Circle Avatar, Rotate/Border/Shadow, Merge & Collage Grid, Add Text & Watermark, Pixel Art & Halftone, Aspect Ratio & DPI Calc, Metadata Inspector & Stripper.
+- **Image Studio Batch 2 (`tools/image-batch-2.html`, 16 live v2.1 tools)** — Palette Extractor, Eyedropper, HEIC to JPG/PNG, SVG to PNG, EXIF Reader, Pro Cropper, Batch Compressor, Color Transfer, Line Art Extractor, Background Remover, Rounded Mask, Passport Photo, Photo Filters, Vignette, Jigsaw Pieces, Format Converter.
+- **PDF Studio Batch 3 (`tools/pdf-studio.html`, 12 live v2.2 tools)** — Merge PDFs, Extract Pages, Split All Pages, Rotate PDF, Delete Pages, Reorder Pages, PDF to PNG/JPG, Images to PDF, Watermark PDF, Add Page Numbers, PDF Info & Metadata, Extract Text.
 - **Dev Studio (`tools/dev-studio.html`, 10 live v2.0 tools)** — JSON Formatter & Validator, Base64 Encode/Decode, URL Encode/Decode, JWT Decoder, SHA-256/SHA-1 Hash, UUID v4 Generator, Password Generator, Regex Live Tester, Timestamp Converter, Color Converter (HEX/RGB/HSL).
 - **Text & Productivity (`tools/text-productivity.html`, 10 live v2.0 tools)** — Word & Character Counter, Case Converter, Text Diff Checker, Sort/Dedupe & Clean Lines, Find & Replace, Markdown Live Preview, QR Code Generator, Stopwatch & Timer, Random Name Picker Wheel, Slug & Word Frequency.
 - **Math, Finance & Science (`tools/math-science.html`, 10 live v2.0 tools)** — Scientific Calculator, Percentage & Discount Calc, EMI/Loan Calculator, SIP & Compound Interest, Quadratic Equation Solver, Fraction Simplifier & GCD/LCM, BMI & BMR Calculator, Unit Converter, Number Base Converter, Age & Date Difference.
@@ -14,44 +16,40 @@ Target: Grow **SplitCraft Studio** into a modular, 100% browser-side, zero-backe
 
 Build one batch at a time in its own branch/PR. Every new tool must be **100% client-side** (no uploads, no backend), pass `node --check`, and be registered in `hub-catalog.js` with `status: "live"`.
 
-### Batch 1 — Grid Maker v1.1 Upgrade (`index.html`)
+### Batch 1 — Grid Maker v1.1 Upgrade (`index.html`) — ✅ Done
 Reference: `https://qilingtools.com/en/image/grid`
-- Draggable crop border with live preview
-- Gap slider (`0–200 px`) + transparent/custom gap fill color
-- Quick presets (`3x1`, `2x3`, `3x2`, `2x2`, `3x3`, `4x4`)
-- Export `photo-full.jpg` alongside individual grid slices in ZIP
-- Keep existing v1.0 tools intact
+- Draggable crop border with live preview ✅
+- Gap slider (`0–200 px`) + transparent/custom gap fill color ✅
+- Quick presets (`3x1`, `2x3`, `3x2`, `2x2`, `3x3`, `4x4`) ✅
+- Export `photo-full.jpg` alongside individual grid slices in ZIP ✅
+- Keep existing v1.0 tools intact ✅
 
-### Batch 2 — Image Studio Expansion (`tools/image-batch-2.html`, target: 110+ more tools)
-- Color transfer, palette extractor, eyedropper
-- Line art / sketch extractor, background tint/checker remover
-- Jigsaw puzzle maker, rounded mask & collage templates
-- Seal/stamp extractor, passport photo maker
-- HEIC/SVG/WebP/AVIF local format converters
+### Batch 2 — Image Studio Expansion (`tools/image-batch-2.html`, target: 110+ more tools) — 🚧 In progress (Part 1: 16 live)
+Done in Part 1: color transfer ✅, palette extractor ✅, eyedropper ✅, line art / sketch extractor ✅, background tint remover ✅, jigsaw puzzle maker ✅, rounded mask ✅, passport photo maker ✅, HEIC converter ✅, SVG converter ✅, batch compressor ✅, pro cropper ✅, EXIF reader ✅, photo filters ✅, vignette ✅, format converter ✅
+Still queued: collage templates, seal/stamp extractor, AVIF/WebP converter extras, and the rest of the 110+ list
 
-### Batch 3 — PDF Studio Pack (`tools/pdf-studio.html`, target: 74 tools)
-Client-side libs: `pdf-lib`, `PDF.js` (zero upload)
-- Merge, split, extract, reorder, rotate, delete pages
-- PDF to PNG/JPG and images to PDF
-- Page numbering, watermark, metadata inspector/cleaner
-- Basic compress, grayscale flatten, booklet/N-up layout
+### Batch 3 — PDF Studio Pack (`tools/pdf-studio.html`, target: 74 tools) — 🚧 In progress (Part 1: 12 live)
+Client-side libs: `pdf-lib` 1.17.1 (MIT), `pdf.js` 3.11.174 (Apache-2.0) — zero upload
+Done in Part 1: merge ✅, extract pages ✅, split all ✅, rotate ✅, delete ✅, reorder ✅, PDF to PNG/JPG ✅, images to PDF ✅, watermark ✅, page numbers ✅, metadata ✅, extract text ✅
+Still queued: basic compress, grayscale flatten, booklet/N-up, deskew, page crop/resize, forms and the rest of the 74 list
 
 ### Batch 4 — Audio Studio Pack (`tools/audio-studio.html`, target: 54 tools)
 Client-side APIs: Web Audio API, `AudioContext`, optional WASM encoders
+(main libs found: howler.js 25.5k★ MIT, Tone.js 15.2k★ MIT, wavesurfer.js 10.5k★ BSD-3)
 - Audio trimmer, merger, volume booster, speed/pitch shifter
 - Waveform visualizer, BPM tapper & auto-detector
 - Tone generator, metronome, frequency tuner, white/pink noise
 - WAV/MP3 basic converter & silence trimmer
 
 ### Batch 5 — Video Studio Pack (`tools/video-studio.html`, target: 53 tools)
-Client-side libs: Canvas/MediaRecorder, optional `ffmpeg.wasm`
+Client-side libs: Canvas/MediaRecorder, optional `ffmpeg.wasm` 18.1k★ MIT
 - Trim, crop, resize, speed change, mute/extract audio
 - Video to GIF / frame snapshot extractor
 - Side-by-side compare player & loop preview
 - Image slideshow to video exporter
 
 ### Batch 6 — Physics & Sims Pack (`tools/physics-studio.html`, target: 196 tools)
-Client-side Canvas2D + pure math solvers
+Client-side libs found: matter-js 18.9k★ MIT, mathjs 15.1k★ Apache-2.0, KaTeX 20.7k★ MIT
 - Projectile motion, pendulum, spring-mass, wave interference
 - Optics lens/mirror ray diagrams
 - Circuit Ohm's law / RC / divider calculators & oscilloscope demo
@@ -70,3 +68,4 @@ Client-side Canvas2D + pure math solvers
 3. **Never break existing tools:** Do not overwrite or remove working v1.0/v2.0 tools when adding new batches.
 4. **Zero backend:** All processing happens locally in the browser using Canvas, Web Crypto, Web Audio, PDF.js/pdf-lib, or WASM.
 5. **Syntax check required:** Verify JS syntax (`node --check`) on every modified script before pushing/opening a PR.
+6. **Reuse open-source first (Rule 7):** Search GitHub first for a mature, permissively licensed (MIT/Apache-2.0/BSD/ISC) library — prefer high-star (100+★) repos, reuse it, and only build from scratch when nothing suitable exists; pin CDN versions and list them in `CREDITS.md`.
