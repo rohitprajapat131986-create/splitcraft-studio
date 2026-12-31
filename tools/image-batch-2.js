@@ -348,8 +348,10 @@
       const out = new Float32Array(w * h);
       const tmp = new Float32Array(w * h);
       for (let y = 0; y < h; y++) {
+        let sum = 0, cnt = 0;
         for (let x = 0; x < w; x++) {
-          let sum = 0, cnt = 0;
+          // simple horizontal box
+          sum = 0; cnt = 0;
           for (let k = -r; k <= r; k++) {
             const xx = x + k;
             if (xx >= 0 && xx < w) { sum += data[y * w + xx]; cnt++; }
@@ -632,12 +634,16 @@
           ctx.translate(pad - x, pad - y);
           ctx.beginPath();
           ctx.moveTo(x, y);
+          // top edge
           if (row > 0) { ctx.lineTo(x + cw / 2 - r, y); ctx.arc(x + cw / 2, y, r, Math.PI, 0, true); ctx.lineTo(x + cw, y); }
           else ctx.lineTo(x + cw, y);
+          // right edge
           if (col < cols - 1) { ctx.lineTo(x + cw, y + ch / 2 - r); ctx.arc(x + cw, y + ch / 2, r, -Math.PI / 2, Math.PI / 2, false); ctx.lineTo(x + cw, y + ch); }
           else ctx.lineTo(x + cw, y + ch);
+          // bottom edge
           if (row < rows - 1) { ctx.lineTo(x + cw / 2 + r, y + ch); ctx.arc(x + cw / 2, y + ch, r, 0, Math.PI, false); ctx.lineTo(x, y + ch); }
           else ctx.lineTo(x, y + ch);
+          // left edge
           if (col > 0) { ctx.lineTo(x, y + ch / 2 + r); ctx.arc(x, y + ch / 2, r, Math.PI / 2, -Math.PI / 2, true); ctx.lineTo(x, y); }
           else ctx.lineTo(x, y);
           ctx.closePath();
