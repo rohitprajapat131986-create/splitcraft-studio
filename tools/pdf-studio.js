@@ -104,7 +104,7 @@
   });
 
   // 3. Split all pages into single-page PDFs (ZIP)
-  add("splitall", "Split All Pages", "Har page ko alag PDF me todo aur ZIP me download karo.", `
+  add("splitall", "Split All Pages", "Har page ko alag PDF me todо aur ZIP me download karo.", `
     <input type="file" id="saFile" accept="application/pdf" class="file-input" />
     <button class="btn btn-primary" id="saBtn">Split All → ZIP</button>
     <div class="muted" id="saStatus"></div>
@@ -251,6 +251,7 @@
           if (t === "image/jpeg") img = await doc.embedJpg(bytes);
           else if (t === "image/png") img = await doc.embedPng(bytes);
           else {
+            // convert other formats via canvas
             const url = URL.createObjectURL(f);
             const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
             const c = document.createElement("canvas"); c.width = im.width; c.height = im.height;
