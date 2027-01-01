@@ -44,7 +44,7 @@
       run:(v)=>{const w=num(v.wt),r=num(v.reps);const orm=r===1?w:w*(1+r/30);return `Estimated 1RM: ${fmt(orm,1)}\n80% Training Load: ${fmt(orm*0.8,1)}\n70% Hypertrophy Load: ${fmt(orm*0.7,1)}`;}},
     { id:'hth-sleep', group:'health', cat:'math', name:'Sleep Cycle Wake Times', desc:'Optimal 90-minute cycle wake times.',
       fields:[{k:'time',label:'Bedtime (HH:MM)',type:'text',val:'23:00'}],
-      run:(v)=>{const [hh,mm]=(v.time||'23:00').split(':').map(n=>parseInt(n,10)||0);const base=hh*60+mm+15;const out=[4,5,6].map(c=>{const t=(base+c*90)%1440;return `${c} cycles (${c*1.5}h): ${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;});return `Assuming 15 min to fall asleep:\n`+out.join('\n');}},
+      run:(v)=>{const m=/^(\d{1,2}):(\d{2})$/.exec((v.time||'').trim());if(!m)return 'Enter bedtime as HH:MM (e.g. 23:00)';const hh=parseInt(m[1],10),mm=parseInt(m[2],10);if(hh>23||mm>59)return 'Enter a valid 24-hour time (00:00 to 23:59)';const base=hh*60+mm+15;const out=[4,5,6].map(c=>{const t=(base+c*90)%1440;return `${c} cycles (${c*1.5}h): ${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;});return `Assuming 15 min to fall asleep:\n`+out.join('\n');}},
     { id:'dt-age', group:'health', cat:'math', name:'Exact Age Breakdown', desc:'Age in years, months, days and hours.',
       fields:[{k:'dob',label:'Birth Date',type:'date',val:'2004-01-01'}],
       run:(v)=>{const d=new Date(v.dob);const now=new Date();if(isNaN(d))return 'Pick a valid date';const ms=now-d;const days=Math.floor(ms/86400000);return `Total Days: ${days.toLocaleString('en-IN')}\nTotal Weeks: ${fmt(days/7,1)}\nApprox Years: ${fmt(days/365.2425,2)}\nTotal Hours: ${(days*24).toLocaleString('en-IN')}`;}},

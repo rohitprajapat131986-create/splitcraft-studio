@@ -5,7 +5,7 @@
   window.MEGA_SUITE_TOOLS.push(
     { id:'fin-compound', group:'finance', cat:'math', name:'Compound Interest', desc:'Final amount & interest earned with compounding.',
       fields:[{k:'p',label:'Principal',type:'number',val:10000},{k:'r',label:'Annual Rate (%)',type:'number',val:8},{k:'t',label:'Years',type:'number',val:5},{k:'n',label:'Compounds / Year',type:'select',opts:['1','2','4','12','365'],val:'12'}],
-      run:(v)=>{const p=num(v.p),r=num(v.r)/100,t=num(v.t),n=num(v.n,1);const a=p*Math.pow(1+r/n,n*t);return `Final Amount: ${fmt(a)}\nTotal Interest: ${fmt(a-p)}\nGrowth Factor: ${fmt(a/p,4)}x`;}},
+      run:(v)=>{const p=num(v.p),r=num(v.r)/100,t=num(v.t),n=num(v.n,1);const a=p*Math.pow(1+r/n,n*t);const gf=p!==0?fmt(a/p,4)+'x':'N/A';return `Final Amount: ${fmt(a)}\nTotal Interest: ${fmt(a-p)}\nGrowth Factor: ${gf}`;}},
     { id:'fin-simple', group:'finance', cat:'math', name:'Simple Interest', desc:'Calculate simple interest and total maturity.',
       fields:[{k:'p',label:'Principal',type:'number',val:10000},{k:'r',label:'Annual Rate (%)',type:'number',val:7.5},{k:'t',label:'Years',type:'number',val:3}],
       run:(v)=>{const p=num(v.p),r=num(v.r),t=num(v.t);const si=p*r*t/100;return `Simple Interest: ${fmt(si)}\nTotal Amount: ${fmt(p+si)}\nMonthly Avg Interest: ${fmt(si/(t*12||1))}`;}},
