@@ -3,29 +3,88 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SplitCraft Studio — Free Browser Tools</title>
-<meta name="description" content="100% local, zero uploads. Every tool runs in your browser — image, PDF, audio, text, developer, math, finance, health and more." />
-<meta property="og:title" content="SplitCraft Studio — Free Browser Tools" />
-<meta property="og:description" content="100% local, zero uploads. Every tool runs in your browser." />
+<title>SplitCraft Studio — Local Browser Tools</title>
+<meta name="description" content="100% local, zero uploads. Every tool runs inside your browser — image, PDF, audio, video, text, developer, math, finance, health and more." />
+<meta property="og:title" content="SplitCraft Studio — Local Browser Tools" />
+<meta property="og:description" content="100% local, zero uploads. Fast, private tools right in your browser." />
 <meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="studio.css" />
 <link rel="stylesheet" href="css/main.css" />
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/pages.css" />
 </head>
 <body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-aurora" aria-hidden="true"></div>
+
 <header class="topbar sc-nav">
-  <a class="brand" href="#/"><span class="brand-mark">✂</span><span>SplitCraft</span></a>
+  <a class="brand" href="#/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+    </span>
+    <span class="brand-name">SplitCraft</span>
+    <span class="brand-pill">STUDIO</span>
+  </a>
+
   <nav class="nav-links" id="catNav" aria-label="Categories"></nav>
-  <div class="nav-search"><input id="navSearch" type="search" placeholder="Search tools…  (Ctrl+K)" aria-label="Search tools" autocomplete="off" /></div>
+
+  <div class="nav-right">
+    <div class="nav-search">
+      <svg class="search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="navSearch" type="search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off" />
+      <kbd class="search-kbd">⌘K</kbd>
+    </div>
+    <a class="hub-link" href="hub.html" title="Open full 747+ catalog hub">All 747+</a>
+  </div>
 </header>
+
 <main id="app"></main>
+
 <footer class="sc-footer">
-  <div class="wrap footer-inner">
-    <span>© SplitCraft Studio · MIT · 100% client-side</span>
-    <span class="footer-links"><a href="#/about">About</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a></span>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </span>
+        <span class="brand-name">SplitCraft Studio</span>
+      </div>
+      <p>Zero servers, zero uploads, zero tracking. Every calculation and file edit stays privately inside your browser memory.</p>
+      <span class="live-chip"><span class="pulse-dot"></span>Client-side · MIT Open Source</span>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="#/category/image">Image Tools</a>
+      <a href="#/category/pdf">PDF Suite</a>
+      <a href="#/category/developer">Developer</a>
+      <a href="#/category/finance">Finance</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Catalog</h4>
+      <a href="#/search?q=">Browse Studio</a>
+      <a href="hub.html">Classic 747+ Hub</a>
+      <a href="site.html">Quick Directory</a>
+      <a href="https://github.com/rohitprajapat131986-create/splitcraft-studio" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Info</h4>
+      <a href="#/about">About</a>
+      <a href="#/privacy">Privacy Policy</a>
+      <a href="#/terms">Terms of Use</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© SplitCraft Studio · Built for speed on any device</span>
+    <span class="mono">0 KB uploaded · Ctrl+K to jump</span>
   </div>
 </footer>
+
 <script src="tools.js"></script>
 <script src="js/extra-tools.js"></script>
 <script src="engines.js"></script>
