@@ -75,6 +75,20 @@ window.STUDIO_TOOLS = [
   { id: "aud-waveform", cat: "audio", name: "Waveform Image", desc: "Render audio waveform to a PNG.", url: "tools/audio-studio.html#waveform", status: "live", tag: "v2.3" },
   { id: "aud-noise", cat: "audio", name: "Noise Generator", desc: "White, pink or brown noise generator (WAV).", url: "tools/audio-studio.html#noise", status: "live", tag: "v2.3" },
 
+  // VIDEO STUDIO BATCH 5 (12 LIVE in tools/video-studio.html)
+  { id: "vid-info", cat: "video", name: "Video Inspector", desc: "Duration, resolution, aspect ratio and file size.", url: "tools/video-studio.html#info", status: "live", tag: "v2.4" },
+  { id: "vid-trim", cat: "video", name: "Video Trimmer", desc: "Cut a clip by start/end seconds (WebM).", url: "tools/video-studio.html#trim", status: "live", tag: "v2.4" },
+  { id: "vid-speed", cat: "video", name: "Video Speed", desc: "Speed up or slow down a video 0.5x-2x.", url: "tools/video-studio.html#speed", status: "live", tag: "v2.4" },
+  { id: "vid-resize", cat: "video", name: "Video Resize", desc: "Re-render at a smaller resolution to cut size.", url: "tools/video-studio.html#resize", status: "live", tag: "v2.4" },
+  { id: "vid-frames", cat: "video", name: "Frames Extractor", desc: "Grab a frame every N seconds as PNGs in a ZIP.", url: "tools/video-studio.html#frames", status: "live", tag: "v2.4" },
+  { id: "vid-thumb", cat: "video", name: "Thumbnail Grabber", desc: "Save any frame of a video as a PNG thumbnail.", url: "tools/video-studio.html#thumb", status: "live", tag: "v2.4" },
+  { id: "vid-slideshow", cat: "video", name: "Images to Video", desc: "Turn images into a slideshow video (WebM).", url: "tools/video-studio.html#slideshow", status: "live", tag: "v2.4" },
+  { id: "vid-audio", cat: "video", name: "Extract Audio", desc: "Pull the audio track out of a video as WAV.", url: "tools/video-studio.html#audio", status: "live", tag: "v2.4" },
+  { id: "vid-mute", cat: "video", name: "Mute Video", desc: "Render a copy with the audio removed.", url: "tools/video-studio.html#mute", status: "live", tag: "v2.4" },
+  { id: "vid-rotate", cat: "video", name: "Rotate / Flip Video", desc: "Rotate 90/180/270 or mirror a video.", url: "tools/video-studio.html#rotate", status: "live", tag: "v2.4" },
+  { id: "vid-gif", cat: "video", name: "Video to GIF", desc: "Make an animated GIF from video frames (gif.js).", url: "tools/video-studio.html#gif", status: "live", tag: "v2.4" },
+  { id: "vid-storyboard", cat: "video", name: "Storyboard Sheet", desc: "12-frame contact sheet PNG with timestamps.", url: "tools/video-studio.html#storyboard", status: "live", tag: "v2.4" },
+
   // DEV STUDIO (10 LIVE in tools/dev-studio.html)
   { id: "dev-json", cat: "dev", name: "JSON Formatter & Validator", desc: "Pretty print, minify, validate, and copy JSON instantly.", url: "tools/dev-studio.html#json", status: "live", tag: "v2.0" },
   { id: "dev-base64", cat: "dev", name: "Base64 Encode / Decode", desc: "UTF-8 safe Base64 encoder and decoder.", url: "tools/dev-studio.html#base64", status: "live", tag: "v2.0" },
@@ -115,7 +129,7 @@ window.STUDIO_TOOLS = [
   { id: "q-img-batch", cat: "image", name: "Batch Image Tools (more coming)", desc: "Batch 2 in progress: 16 live in image-batch-2.html; remaining tools queued.", url: "ROADMAP.md", status: "queued", tag: "Batch 2" },
   { id: "q-pdf-pack", cat: "pdf", name: "PDF Studio Pack (in progress)", desc: "Batch 3 in progress: 12 live in pdf-studio.html; compress, deskew, booklet, forms etc. queued.", url: "ROADMAP.md", status: "queued", tag: "Batch 3" },
   { id: "q-audio-pack", cat: "audio", name: "Audio Studio Pack (in progress)", desc: "Batch 4 in progress: 12 live in audio-studio.html; more queued.", url: "ROADMAP.md", status: "queued", tag: "Batch 4" },
-  { id: "q-video-pack", cat: "video", name: "Video Studio Pack (53 tools)", desc: "Trim, compress, video to GIF, compare, slideshow maker via FFmpeg.wasm.", url: "ROADMAP.md", status: "queued", tag: "Batch 5" },
+  { id: "q-video-pack", cat: "video", name: "Video Studio Pack (in progress)", desc: "Batch 5 in progress: 12 live in video-studio.html; more queued.", url: "ROADMAP.md", status: "queued", tag: "Batch 5" },
   { id: "q-physics-pack", cat: "physics", name: "Physics Sims Pack (196 tools)", desc: "Optics ray diagram, projectile motion, pendulum, oscilloscope, formula solvers.", url: "ROADMAP.md", status: "queued", tag: "Batch 6" },
   { id: "q-chem-pack", cat: "chemistry", name: "Chemistry Lab Pack (70 tools)", desc: "Equation balancer, molar mass, periodic table, pH & titration calculators.", url: "ROADMAP.md", status: "queued", tag: "Batch 7" }
 ];
