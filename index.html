@@ -11,6 +11,26 @@
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <style>
+    /* Grid Maker v1.1 — draggable crop border + gap controls */
+    .guides-layer { overflow: hidden; }
+    .crop-box {
+      position: absolute; z-index: 4; border: 2px solid var(--accent-2);
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, .45); cursor: move; touch-action: none;
+    }
+    .crop-handle {
+      position: absolute; width: 14px; height: 14px; background: var(--accent-2);
+      border: 2px solid #09090f; border-radius: 4px; z-index: 6; touch-action: none;
+    }
+    .crop-handle.nw { left: -7px; top: -7px; cursor: nwse-resize; }
+    .crop-handle.ne { right: -7px; top: -7px; cursor: nesw-resize; }
+    .crop-handle.sw { left: -7px; bottom: -7px; cursor: nesw-resize; }
+    .crop-handle.se { right: -7px; bottom: -7px; cursor: nwse-resize; }
+    .crop-handle.n { left: 50%; top: -7px; margin-left: -7px; cursor: ns-resize; }
+    .crop-handle.s { left: 50%; bottom: -7px; margin-left: -7px; cursor: ns-resize; }
+    .crop-handle.w { top: 50%; left: -7px; margin-top: -7px; cursor: ew-resize; }
+    .crop-handle.e { top: 50%; right: -7px; margin-top: -7px; cursor: ew-resize; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -82,7 +102,7 @@
           <button class="icon-btn mobile-menu" id="openSidebar" aria-label="Open menu">☰</button>
           <div>
             <h1 id="pageTitle">Image Splitter Pro</h1>
-            <p id="pageSub">Grid, exact pixels, draggable guides, batch ZIP, Instagram order &amp; multi-sheet poster PDF.</p>
+            <p id="pageSub">Grid, draggable crop border, 0–200px gap fill, draggable guides, batch ZIP with photo-full.jpg &amp; poster PDF.</p>
           </div>
         </div>
         <div class="topbar-right">
@@ -91,7 +111,7 @@
         </div>
       </header>
 
-      <!-- TOOL 1: IMAGE SPLITTER PRO -->
+      <!-- TOOL 1: IMAGE SPLITTER PRO (Grid Maker v1.1) -->
       <section class="tool-view active" id="view-splitter">
         <div class="dropzone" id="splitDropzone">
           <input type="file" id="splitFileInput" accept="image/*" multiple hidden />
@@ -116,12 +136,12 @@
             <div class="field-group">
               <label>Quick Presets</label>
               <div class="preset-grid">
+                <button class="preset-btn" data-cols="3" data-rows="1">▬ 3×1</button>
+                <button class="preset-btn" data-cols="2" data-rows="3">▥ 2×3</button>
+                <button class="preset-btn" data-cols="3" data-rows="2">▤ 3×2</button>
                 <button class="preset-btn" data-cols="2" data-rows="2">◫ 2×2</button>
                 <button class="preset-btn active" data-cols="3" data-rows="3">⊞ 3×3 IG</button>
                 <button class="preset-btn" data-cols="4" data-rows="4">▦ 4×4</button>
-                <button class="preset-btn" data-cols="3" data-rows="1">▬ 1×3 Car.</button>
-                <button class="preset-btn" data-cols="2" data-rows="1">▭ 1×2 Split</button>
-                <button class="preset-btn" data-cols="1" data-rows="2">▯ 2×1 Stack</button>
               </div>
             </div>
 
@@ -133,6 +153,22 @@
               <div class="field-group">
                 <label for="splitRows">Rows</label>
                 <input type="number" id="splitRows" min="1" max="20" value="3" />
+              </div>
+            </div>
+
+            <div class="divider-label">Gap between tiles</div>
+            <div class="field-group">
+              <label for="splitGap">Gap: <span id="splitGapVal">0px</span></label>
+              <input type="range" id="splitGap" min="0" max="200" value="0" />
+            </div>
+            <div class="row-2">
+              <div class="field-group">
+                <label for="splitGapColor">Gap Fill Color</label>
+                <input type="color" id="splitGapColor" value="#ffffff" />
+              </div>
+              <div class="field-group">
+                <label>Gap Fill</label>
+                <label class="check-row"><input type="checkbox" id="splitGapTransparent" /><span>Transparent</span></label>
               </div>
             </div>
 
@@ -221,6 +257,7 @@
               <h2>Interactive Guide Preview</h2>
               <div class="head-meta">
                 <span id="splitDims">—</span>
+                <button class="link-btn" id="btnResetCrop">Whole image</button>
                 <button class="link-btn" id="btnResetGuides">Even Guides</button>
               </div>
             </div>
@@ -230,7 +267,7 @@
                 <div class="guides-layer" id="guidesLayer"></div>
               </div>
             </div>
-            <div class="hint-bar">Drag any red cut line (mouse or touch) to move a split away from faces or text. Batch images share the exact relative positions.</div>
+            <div class="hint-bar">Drag the cyan border or its corners to crop what gets split. Drag any red cut line (mouse or touch) to move a split away from faces or text. Batch images share the exact relative positions.</div>
           </div>
         </div>
 

@@ -2,10 +2,10 @@
 
 A fast, 100% browser-side, zero-backend **All-in-One Studio Hub** with a game-style launcher UI (`Ctrl+K` quick search, favorites, category cards, random tool launcher, and `localStorage` XP/level explorer tracker).
 
-## Live Modules (40 Working Tools)
+## Live Modules (41 Working Tools)
 
 - **Studio Game Hub:** [`hub.html`](hub.html) — Central launcher for all live tools and queued roadmap batches
-- **Image Studio (10 live v1.0 tools):** [`index.html`](index.html) — Image Splitter Pro, Resizer, Compressor, Crop & Circle Avatar, Rotate/Border/Shadow, Collage Grid, Watermark, Pixel Art & Halftone, Aspect Ratio & DPI Calc, Metadata Inspector/Stripper
+- **Image Studio (10 live v1.0 tools + Grid Maker v1.1):** [`index.html`](index.html) — Image Splitter Pro, Grid Maker v1.1 (draggable crop border, 0–200px gap fill, `photo-full.jpg` in ZIP), Resizer, Compressor, Crop & Circle Avatar, Rotate/Border/Shadow, Collage Grid, Watermark, Pixel Art & Halftone, Aspect Ratio & DPI Calc, Metadata Inspector/Stripper
 - **Dev Studio (10 live v2.0 tools):** [`tools/dev-studio.html`](tools/dev-studio.html) — JSON, Base64, URL, JWT, SHA-256/SHA-1, UUID v4, Password Generator, Regex Tester, Timestamp, Color Converter
 - **Text & Productivity (10 live v2.0 tools):** [`tools/text-productivity.html`](tools/text-productivity.html) — Word Counter, Case Converter, Diff Checker, Sort/Dedupe, Find & Replace, Markdown Preview, QR Code Generator, Stopwatch & Timer, Picker Wheel, Slug & Word Frequency
 - **Math, Finance & Science (10 live v2.0 tools):** [`tools/math-science.html`](tools/math-science.html) — Scientific Calculator, Percentage/Discount, EMI/Loan, SIP & Compound Interest, Quadratic Solver, Fraction/GCD/LCM, BMI & BMR, Unit Converter, Number Base Converter, Age & Date Difference
@@ -13,6 +13,10 @@ A fast, 100% browser-side, zero-backend **All-in-One Studio Hub** with a game-st
 ## Roadmap (750+ More Tools Queued)
 
 See [`ROADMAP.md`](ROADMAP.md) for the modular batch-by-batch build plan across all 9 categories (`Image`, `PDF`, `Audio`, `Video`, `Dev`, `Text & Productivity`, `Math & Finance`, `Physics & Sims`, `Chemistry Lab`).
+
+## Credits
+
+Reused open-source libraries and their licenses are listed in [`CREDITS.md`](CREDITS.md).
 
 ## Run Locally or via GitHub Pages
 
