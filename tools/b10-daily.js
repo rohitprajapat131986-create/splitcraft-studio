@@ -218,8 +218,10 @@
   t('b10-tz-diff', 'math', 'date', 'World Clock Time Difference', 'Time difference between two cities (fixed standard offsets).', [['a', 'City A', 'ist', 'select', [['ist', 'India (UTC+5:30)'], ['dubai', 'Dubai (UTC+4)'], ['london', 'London (UTC+0)'], ['newyork', 'New York (UTC-5)'], ['la', 'Los Angeles (UTC-8)'], ['tokyo', 'Tokyo (UTC+9)'], ['sydney', 'Sydney (UTC+11)'], ['singapore', 'Singapore (UTC+8)']]], ['b', 'City B', 'london', 'select', [['ist', 'India (UTC+5:30)'], ['dubai', 'Dubai (UTC+4)'], ['london', 'London (UTC+0)'], ['newyork', 'New York (UTC-5)'], ['la', 'Los Angeles (UTC-8)'], ['tokyo', 'Tokyo (UTC+9)'], ['sydney', 'Sydney (UTC+11)'], ['singapore', 'Singapore (UTC+8)']]]], (v) => {
     const off = { ist: 5.5, dubai: 4, london: 0, newyork: -5, la: -8, tokyo: 9, sydney: 11, singapore: 8 };
     const a = off[v.a], b = off[v.b];
+    if (a == null || b == null) return 'Pick two cities from the list';
     const diff = b - a;
-    return `Difference: ${fmt(Math.abs(diff), 2)} hours\n${v.b} is ${diff === 0 ? 'at the same time' : (diff > 0 ? 'ahead by ' + fmt(diff, 2) + ' h' : 'behind by ' + fmt(-diff, 2) + ' h')} than ${v.a}`;
+    const rel = diff === 0 ? 'at the same time' : (diff > 0 ? 'ahead by ' + fmt(diff, 2) + ' h' : 'behind by ' + fmt(-diff, 2) + ' h');
+    return `Difference: ${fmt(Math.abs(diff), 2)} hours\n${v.b} is ${rel} than ${v.a}`;
   });
 
   t('b10-days-until', 'math', 'date', 'Days Until / Countdown', 'How many days are left until a date.', [['d', 'Target date', '2027-12-31', 'text']], (v) => {

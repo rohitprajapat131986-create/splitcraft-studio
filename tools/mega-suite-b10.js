@@ -8,21 +8,23 @@
   };
   const num = (v, fb = 0) => { const n = parseFloat(v); return Number.isFinite(n) ? n : fb; };
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const pair = (id, cat, g, name, desc, from, to, f, inv, formula, dv = 1) => {
+  window.B10 = { fmt, num, esc };
+  window.B10_TOOLS = window.B10_TOOLS || [];
+  window.B10.pair = (id, cat, g, name, desc, from, to, f, inv, formula, dv = 1) => {
     const tool = {
-    id, cat, g, name, desc,
-    fields: [['val', from, dv]],
-    run: (v) => {
-      const x = num(v.val, 0);
-      const rows = [1, 5, 10, 25, 50, 100].map((s) => `  ${fmt(s, 2)} ${from} = ${fmt(f(s), 4)} ${to}`).join('\n');
-      return `${fmt(x, 4)} ${from} = ${fmt(f(x), 6)} ${to}\nInverse: 1 ${to} = ${fmt(inv(1), 6)} ${from}\nFormula: ${formula}\n\nQuick table:\n${rows}`;
-    }
+      id, cat, g, name, desc,
+      fields: [['val', from, dv]],
+      run: (v) => {
+        const x = num(v.val, 0);
+        const y = f(x);
+        if (!Number.isFinite(y)) return 'Enter a valid number';
+        const rows = [1, 5, 10, 25, 50, 100].map((s) => `  ${fmt(s, 2)} ${from} = ${fmt(f(s), 4)} ${to}`).join('\n');
+        return `${fmt(x, 4)} ${from} = ${fmt(y, 6)} ${to}\nInverse: 1 ${to} = ${fmt(inv(1), 6)} ${from}\nFormula: ${formula}\n\nQuick table:\n${rows}`;
+      }
     };
     window.B10_TOOLS.push(tool);
     return tool;
   };
-  window.B10 = { fmt, num, esc, pair };
-  window.B10_TOOLS = [];
   window.B10.t = (id, cat, g, name, desc, fields, run) => window.B10_TOOLS.push({ id, cat, g, name, desc, fields, run });
 
   const el = (id) => document.getElementById(id);
