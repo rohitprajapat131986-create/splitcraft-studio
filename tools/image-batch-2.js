@@ -65,13 +65,9 @@
     });
   }
 
-  // ----------------------------------------------------------------
-  // TOOLS
-  // ----------------------------------------------------------------
   const TOOLS = [];
   const add = (id, name, desc, html, init) => TOOLS.push({ id, name, desc, html, init });
 
-  // 1. Palette Extractor (color-thief)
   add("palette", "Palette Extractor", "Image se dominant colors palette nikalo (color-thief).", `
     <input type="file" id="palFile" accept="image/*" class="file-input" />
     <div class="row"><label>Colors <input type="number" id="palCount" min="2" max="10" value="6" class="num" /></label></div>
@@ -99,7 +95,6 @@
     });
   });
 
-  // 2. Eyedropper
   add("eyedropper", "Eyedropper", "Image pe click karke exact pixel color aur hex lo.", `
     <input type="file" id="eyeFile" accept="image/*" class="file-input" />
     <canvas id="eyeCanvas" class="preview-canvas"></canvas>
@@ -128,7 +123,6 @@
     });
   });
 
-  // 3. HEIC to JPG/PNG (heic2any)
   add("heic", "HEIC → JPG/PNG", "iPhone HEIC/HEIF photos ko browser me convert karo (heic2any).", `
     <input type="file" id="heicFile" accept=".heic,.heif,image/heic,image/heif" class="file-input" />
     <div class="row">
@@ -156,7 +150,6 @@
     });
   });
 
-  // 4. SVG → PNG
   add("svg", "SVG → PNG", "SVG file ko PNG me rasterize karo (pure browser Canvas).", `
     <input type="file" id="svgFile" accept=".svg,image/svg+xml" class="file-input" />
     <div class="row"><label>Scale <input type="number" id="svgScale" min="1" max="4" value="2" class="num" /></label>
@@ -187,7 +180,6 @@
     });
   });
 
-  // 5. EXIF Reader (exifr)
   add("exif", "EXIF Reader", "Photo ke EXIF/GPS metadata dekho (exifr).", `
     <input type="file" id="exifFile" accept="image/*" class="file-input" />
     <pre id="exifOut" class="code-box">Choose a photo to read its metadata.</pre>
@@ -207,7 +199,6 @@
     });
   });
 
-  // 6. Pro Cropper (cropperjs)
   add("cropper", "Pro Cropper", "Aspect-ratio crop with zoom & rotate (cropperjs).", `
     <input type="file" id="crFile" accept="image/*" class="file-input" />
     <div class="row">
@@ -244,7 +235,6 @@
     });
   });
 
-  // 7. Batch Compressor (browser-image-compression + JSZip)
   add("compress", "Batch Compressor", "Ek saath kai images compress karke ZIP me download karo (browser-image-compression).", `
     <input type="file" id="bcFiles" accept="image/*" multiple class="file-input" />
     <div class="row">
@@ -279,7 +269,6 @@
     });
   });
 
-  // 8. Color Transfer
   add("colortransfer", "Color Transfer", "Ek photo ka color mood dusri photo pe apply karo (Reinhard mean/std transfer).", `
     <div class="row">
       <div><label class="lbl">Style (color source)</label><input type="file" id="ctSrc" accept="image/*" class="file-input" /></div>
@@ -335,7 +324,6 @@
     });
   });
 
-  // 9. Line Art / Sketch Extractor
   add("lineart", "Line Art Extractor", "Photo ko pencil sketch / line art me badlo (Canvas sketch filter).", `
     <input type="file" id="laFile" accept="image/*" class="file-input" />
     <div class="row"><label>Strength <input type="range" id="laAmt" min="1" max="8" value="3" /></label>
@@ -348,10 +336,8 @@
       const out = new Float32Array(w * h);
       const tmp = new Float32Array(w * h);
       for (let y = 0; y < h; y++) {
-        let sum = 0, cnt = 0;
         for (let x = 0; x < w; x++) {
-          // simple horizontal box
-          sum = 0; cnt = 0;
+          let sum = 0, cnt = 0;
           for (let k = -r; k <= r; k++) {
             const xx = x + k;
             if (xx >= 0 && xx < w) { sum += data[y * w + xx]; cnt++; }
@@ -407,7 +393,6 @@
     });
   });
 
-  // 10. Background Remover (color-based)
   add("bgremove", "Background Remover", "Top-left corner ke background color ko tolerance ke andar transparent karo.", `
     <input type="file" id="bgrFile" accept="image/*" class="file-input" />
     <div class="row"><label>Tolerance <input type="range" id="bgrTol" min="5" max="140" value="45" /></label>
@@ -447,7 +432,6 @@
     });
   });
 
-  // 11. Rounded Mask
   add("rounded", "Rounded Mask", "Image ko rounded corners ke saath transparent PNG banao.", `
     <input type="file" id="rmFile" accept="image/*" class="file-input" />
     <div class="row"><label>Radius % <input type="range" id="rmRad" min="0" max="50" value="18" /></label>
@@ -487,7 +471,6 @@
     });
   });
 
-  // 12. Passport Photo Maker
   add("passport", "Passport Photo", "Passport-size photo crop (35×45mm, 2×2in etc.) 300 DPI me.", `
     <input type="file" id="ppFile" accept="image/*" class="file-input" />
     <div class="row">
@@ -526,7 +509,6 @@
     });
   });
 
-  // 13. Photo Filters
   add("filters", "Photo Filters", "Brightness, contrast, saturation, hue, sepia aur grayscale live adjust karo.", `
     <input type="file" id="fltFile" accept="image/*" class="file-input" />
     <div class="row">
@@ -565,7 +547,6 @@
     });
   });
 
-  // 14. Vignette
   add("vignette", "Vignette", "Photo ke edges dark karo classical vignette effect se.", `
     <input type="file" id="vigFile" accept="image/*" class="file-input" />
     <div class="row"><label>Strength <input type="range" id="vigAmt" min="0" max="100" value="60" /></label>
@@ -602,7 +583,6 @@
     });
   });
 
-  // 15. Jigsaw Puzzle Pieces
   add("jigsaw", "Jigsaw Pieces", "Image ko interlocking jigsaw pieces me todo aur ZIP me download karo.", `
     <input type="file" id="jsFile" accept="image/*" class="file-input" />
     <div class="row">
@@ -634,16 +614,12 @@
           ctx.translate(pad - x, pad - y);
           ctx.beginPath();
           ctx.moveTo(x, y);
-          // top edge
           if (row > 0) { ctx.lineTo(x + cw / 2 - r, y); ctx.arc(x + cw / 2, y, r, Math.PI, 0, true); ctx.lineTo(x + cw, y); }
           else ctx.lineTo(x + cw, y);
-          // right edge
           if (col < cols - 1) { ctx.lineTo(x + cw, y + ch / 2 - r); ctx.arc(x + cw, y + ch / 2, r, -Math.PI / 2, Math.PI / 2, false); ctx.lineTo(x + cw, y + ch); }
           else ctx.lineTo(x + cw, y + ch);
-          // bottom edge
           if (row < rows - 1) { ctx.lineTo(x + cw / 2 + r, y + ch); ctx.arc(x + cw / 2, y + ch, r, 0, Math.PI, false); ctx.lineTo(x, y + ch); }
           else ctx.lineTo(x, y + ch);
-          // left edge
           if (col > 0) { ctx.lineTo(x, y + ch / 2 + r); ctx.arc(x, y + ch / 2, r, Math.PI / 2, -Math.PI / 2, true); ctx.lineTo(x, y); }
           else ctx.lineTo(x, y);
           ctx.closePath();
@@ -659,7 +635,6 @@
     });
   });
 
-  // 16. Format Converter
   add("convert", "Format Converter", "PNG / JPG / WebP me batch convert karo aur ZIP me download karo.", `
     <input type="file" id="fcFiles" accept="image/*" multiple class="file-input" />
     <div class="row">
@@ -696,16 +671,11 @@
     });
   });
 
-  // ----------------------------------------------------------------
-  // UI wiring
-  // ----------------------------------------------------------------
   const nav = $("toolNav");
   const root = $("toolRoot");
-  let current = null;
 
   function select(id) {
     const t = TOOLS.find((x) => x.id === id) || TOOLS[0];
-    current = t;
     nav.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.id === t.id));
     root.innerHTML = `<div class="tool-head"><h2>${t.name}</h2><p>${t.desc}</p></div>` + t.html;
     try { t.init(root); } catch (err) { toast("Could not start tool: " + t.id); }
