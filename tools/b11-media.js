@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const T = [];
+  const T = window.MEDIA_TOOLS || (window.MEDIA_TOOLS = []);
   const num = (v, fb = 0) => { const n = parseFloat(v); return Number.isFinite(n) ? n : fb; };
   const hex = (h, fb) => {
     const m = String(h || '').replace('#', '');
