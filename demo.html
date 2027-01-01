@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SplitCraft Studio — Layout Demo</title>
+<style>
+:root{
+  --bg:#0a0a0b; --surface:#15171c; --surface-2:#1c1f26; --text:#f4f5f7; --muted:#a1a6b0;
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.20);
+  --app:#2d5bff; --soft:color-mix(in oklab,var(--app) 16%,transparent);
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px;
+  --sh-1:0 1px 2px rgba(0,0,0,.30), 0 8px 24px rgba(0,0,0,.22);
+  --sh-2:0 24px 64px rgba(0,0,0,.45);
+  --d1:120ms; --d2:180ms; --d3:280ms; --d4:400ms;
+  --e-out:cubic-bezier(.33,1,.68,1); --e-in:cubic-bezier(.22,1,.36,1);
+  --z-nav:100;
+  --container:1200px;
+  --pad:clamp(16px,4vw,32px);
+}
+html[data-theme="light"]{
+  --bg:#f6f6f7; --surface:#ffffff; --surface-2:#eef0f3; --text:#111114; --muted:#565b66;
+  --line:rgba(17,17,20,.10); --line-2:rgba(17,17,20,.20);
+  --sh-1:0 1px 2px rgba(16,18,24,.06), 0 8px 24px rgba(16,18,24,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;transition:background var(--d3) var(--e-out),color var(--d3) var(--e-out)}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 480px at 15% -10%,color-mix(in oklab,var(--app) 12%,transparent),transparent 70%);z-index:0}
+.wrap{max-width:var(--container);margin:0 auto;padding:0 var(--pad);position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+/* nav */
+nav{position:sticky;top:0;z-index:var(--z-nav);height:64px;display:flex;align-items:center;gap:16px;padding:0 var(--pad);background:color-mix(in oklab,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.mark{width:32px;height:32px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--app);color:#fff;font-size:15px}
+.chips{display:flex;gap:6px;margin-left:8px;overflow:auto;scrollbar-width:none}
+.chips button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all var(--d1) var(--e-out)}
+.chips button:hover{color:var(--text);border-color:var(--line-2)}
+.chips button.on{background:var(--soft);border-color:color-mix(in oklab,var(--app) 55%,transparent);color:var(--text)}
+.spacer{flex:1}
+.icon-btn{width:44px;height:44px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;transition:all var(--d2) var(--e-out)}
+.icon-btn:hover{border-color:var(--line-2);transform:translateY(-1px)}
+
+/* hero */
+header.hero{padding:72px 0 40px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;margin-bottom:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+h1{margin:0;font-size:clamp(40px,6.2vw,72px);line-height:1.04;letter-spacing:-.03em;font-weight:800;max-width:18ch}
+h1 em{font-style:normal;color:var(--app)}
+.lead{color:var(--muted);font-size:clamp(17px,1.5vw,20px);max-width:56ch;margin:20px 0 28px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{height:46px;padding:0 20px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:650;font-size:14.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all var(--d2) var(--e-out)}
+.btn:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.btn.primary{background:var(--app);border-color:transparent;color:#fff;box-shadow:0 10px 28px color-mix(in oklab,var(--app) 34%,transparent)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.icon-btn:focus-visible,.chips button:focus-visible{outline:2px solid var(--app);outline-offset:2px}
+
+/* bento */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:48px 0 72px}
+.tile{grid-column:span 1;padding:24px;border-radius:var(--r-xl);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1);transition:transform var(--d2) var(--e-out),border-color var(--d2) var(--e-out),box-shadow var(--d2) var(--e-out)}
+.tile:hover{transform:translateY(-2px);border-color:color-mix(in oklab,var(--app) 45%,var(--line));box-shadow:var(--sh-2)}
+.tile.wide{grid-column:span 2}
+.tile.huge{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,color-mix(in oklab,var(--app) 16%,var(--surface)),var(--surface))}
+.tile h3{margin:14px 0 6px;font-size:16px;letter-spacing:-.01em}
+.tile p{margin:0;font-size:13.5px;color:var(--muted)}
+.ico{width:40px;height:40px;border-radius:var(--r-md);display:grid;place-items:center;font-size:19px;background:var(--soft);border:1px solid color-mix(in oklab,var(--app) 40%,transparent)}
+.big{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1}
+
+/* tool panel */
+.panel{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;margin-bottom:72px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:22px;box-shadow:var(--sh-1)}
+.card h2{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 6px}
+input[type=file]{width:100%;padding:26px;border:1.5px dashed var(--line-2);border-radius:var(--r-lg);background:var(--surface-2);color:var(--muted);cursor:pointer;transition:all var(--d2) var(--e-out)}
+input[type=file]:hover{border-color:var(--app);background:var(--soft)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+input[type=range]{width:100%;accent-color:var(--app)}
+.out{margin-top:18px;padding:16px;border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--line);animation:rise var(--d4) var(--e-in)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.meta{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.tile.huge{grid-column:span 2;grid-row:auto}.panel{grid-template-columns:1fr}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.tile.wide,.tile.huge{grid-column:span 1}.chips{display:none}h1{max-width:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#"><span class="mark">✂</span>SplitCraft</a>
+  <div class="chips">
+    <button class="on">Image</button><button>PDF</button><button>Text</button><button>Dev</button><button>Finance</button>
+  </div>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="theme" title="Toggle theme" aria-label="Toggle theme">☾</button>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="pill"><span class="dot"></span>59 tools live · 100% in your browser</span>
+    <h1>Every tool you need, <em>nothing leaves</em> your browser.</h1>
+    <p class="lead">Split images, merge PDFs, format JSON, check EMI — fast, private, free. No sign-up, no upload, no waiting.</p>
+    <div class="cta">
+      <button class="btn primary">Open the studio →</button>
+      <button class="btn">Browse all tools</button>
+    </div>
+  </header>
+
+  <section class="grid">
+    <div class="tile huge">
+      <div><span class="ico">🖼️</span><h3>Image tools</h3><p>Split, compress, resize, rotate, filters, watermark — all on your device.</p></div>
+      <div class="big">11</div>
+    </div>
+    <div class="tile"><span class="ico">📄</span><h3>PDF</h3><p>Merge and split in seconds.</p></div>
+    <div class="tile"><span class="ico">✍️</span><h3>Text</h3><p>Count, convert, clean.</p></div>
+    <div class="tile wide"><span class="ico">💻</span><h3>Developer</h3><p>JSON, hashing, regex, JWT, UUID and more — instant and offline.</p></div>
+    <div class="tile"><span class="ico">💰</span><h3>Finance</h3><p>GST, EMI, SIP, discounts.</p></div>
+    <div class="tile"><span class="ico">📐</span><h3>Math</h3><p>Percent, units, stats.</p></div>
+  </section>
+
+  <section class="panel">
+    <div class="card">
+      <h2>Image Splitter Pro</h2>
+      <p class="sub">Split a photo into a grid and download as ZIP.</p>
+      <label for="f">Image</label>
+      <input id="f" type="file" />
+      <div class="row">
+        <div><label for="cols">Columns</label><input id="cols" type="range" min="1" max="6" value="3" /></div>
+        <div><label for="rows">Rows</label><input id="rows" type="range" min="1" max="6" value="3" /></div>
+      </div>
+      <button class="btn primary">Run</button>
+      <div class="out">
+        <div class="meta">tiles.zip · 9 files · 1.2 MB</div>
+        <button class="btn">Download</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Client-side</h2>
+      <p class="sub">Nothing leaves this page.</p>
+      <p style="color:var(--muted);font-size:14px;margin:0">Your files stay on your device. No server, no account, no tracking.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© SplitCraft Studio · MIT</span>
+  <span>100% client-side · made in the browser</span>
+</footer>
+
+<script>
+(function () {
+  var html = document.documentElement, btn = document.getElementById('theme');
+  btn.onclick = function () {
+    var light = html.getAttribute('data-theme') === 'light';
+    html.setAttribute('data-theme', light ? 'dark' : 'light');
+    btn.textContent = light ? '☾' : '☀';
+  };
+})();
+</script>
+</body>
+</html>
