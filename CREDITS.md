@@ -23,3 +23,5 @@ Loaded via jsDelivr in the tool pages:
 - `https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js`
 - `https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js`
 - `https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.min.js`
+
+Physics Studio (`tools/physics-studio.html`) uses plain Canvas 2D and standard formulas only, so it adds no third-party dependency.
