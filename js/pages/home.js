@@ -36,7 +36,7 @@ window.SC = window.SC || {};
     html += '<section class="hero-bento">' +
       '<div class="hero-copy">' +
         '<div class="hero-eyebrow">' +
-          '<span class="badge"><span class="pulse-dot"></span>' + live.length + ' Studio tools · 747+ in full hub</span>' +
+          '<span class="badge"><span class="pulse-dot"></span>' + live.length + ' Studio tools · 2,011+ in full hub</span>' +
           '<span class="badge">Zero uploads</span>' +
         '</div>' +
         '<h1>Every tool you need.<br><span class="hero-title-grad">Private by design.</span></h1>' +
@@ -54,7 +54,7 @@ window.SC = window.SC || {};
         '</div>' +
         '<div class="hero-cta">' +
           '<a class="btn btn-primary" href="#/category/image">Explore Image Suite ↗</a>' +
-          '<a class="btn btn-ghost" href="hub.html">Open 747+ Full Hub</a>' +
+          '<a class="btn btn-ghost" href="hub.html">Open 2,011+ Full Hub</a>' +
         '</div>' +
       '</div>' +
 
@@ -67,7 +67,7 @@ window.SC = window.SC || {};
           '</div>' +
           '<div class="bento-stats">' +
             '<div class="bento-stat"><strong>0 KB</strong><span>UPLOADED</span></div>' +
-            '<div class="bento-stat"><strong>747+</strong><span>TOTAL TOOLS</span></div>' +
+            '<div class="bento-stat"><strong>2,011+</strong><span>TOTAL TOOLS</span></div>' +
             '<div class="bento-stat"><strong>₹0</strong><span>FOREVER FREE</span></div>' +
           '</div>' +
         '</a>' +
@@ -115,11 +115,11 @@ window.SC = window.SC || {};
       window.SC.toolcard.grid(live.slice(-6)) +
     '</section>';
 
-    /* Full 747+ Hub Bridge Banner */
+    /* Full 2,011+ Hub Bridge Banner */
     html += '<section class="section">' +
       '<div class="hub-banner">' +
         '<div>' +
-          '<h3>Need the complete 747+ tool library?</h3>' +
+          '<h3>Need the complete 2,011+ tool library?</h3>' +
           '<p>Physics labs, Chemistry tools, 100+ unit converters, batch SEO utilities and more live inside the classic Hub.</p>' +
         '</div>' +
         '<a class="btn btn-primary" href="hub.html">Launch Classic Hub ↗</a>' +

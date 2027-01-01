@@ -25,7 +25,7 @@
     <section class="hero">
       <div>
         <h1>All-in-One Browser Studio</h1>
-        <p>100% local, zero uploads, zero sign-up. Explore <strong>2,011 live tools</strong> right now across Image, Dev, Text, Productivity, Math &amp; Finance, plus the modular roadmap toward 2,000+ tools.</p>
+        <p>100% local, zero uploads, zero sign-up. Explore <strong>2,011 live tools</strong> right now across Image, Dev, Text, Productivity, Math &amp; Finance, Physics &amp; Chemistry. 2,000+ milestone unlocked!</p>
         <div class="row" style="margin-top: 14px;">
           <a class="btn btn-primary" href="index.html">Launch Image Studio</a>
           <button class="btn" id="randomToolBtn">🎲 Random Live Tool</button>
@@ -100,7 +100,8 @@
         const wrap = document.getElementById("categorySummary");
         wrap.innerHTML = cats.filter((c) => c.id !== "all").map((c) => {
           const liveCount = tools.filter((t) => t.cat === c.id && t.status === "live").length;
-          return `<div class="cat-card" data-cat="${c.id}"><div class="cat-name">${c.icon} ${c.name}</div><div class="cat-meta">${liveCount} live · ${c.totalTarget} target</div></div>`;
+          const meta = liveCount >= c.totalTarget ? `${liveCount} live` : `${liveCount} live · ${c.totalTarget} target`;
+          return `<div class="cat-card" data-cat="${c.id}"><div class="cat-name">${c.icon} ${c.name}</div><div class="cat-meta">${meta}</div></div>`;
         }).join("");
         wrap.querySelectorAll(".cat-card").forEach((card) => { card.onclick = () => { activeCat = card.dataset.cat; renderAll(); document.getElementById("toolGrid").scrollIntoView({ behavior: "smooth" }); }; });
       }

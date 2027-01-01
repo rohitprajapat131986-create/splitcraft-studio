@@ -2,14 +2,14 @@
 
 # SplitCraft Studio
 
-**750+ free browser tools. Zero backend, zero uploads, zero sign-up, zero ads.**
+**2,011+ free browser tools. Zero backend, zero uploads, zero sign-up, zero ads.**
 
-[![Live Hub](https://img.shields.io/badge/Open%20Studio-Hub-6366f1?style=for-the-badge)](https://rohitprajapat131986-create.github.io/splitcraft-studio/hub.html)
-[![Tools](https://img.shields.io/badge/tools-747%2B%20live-22c55e?style=for-the-badge)](#whats-inside)
+[![Live Studio](https://img.shields.io/badge/Open%20Studio-Bento%20UI-6366f1?style=for-the-badge)](https://rohitprajapat131986-create.github.io/splitcraft-studio/)
+[![Classic Hub](https://img.shields.io/badge/Classic%20Hub-2%2C011%20LIVE-22c55e?style=for-the-badge)](https://rohitprajapat131986-create.github.io/splitcraft-studio/hub.html)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 [![No Backend](https://img.shields.io/badge/backend-none-0ea5e9?style=for-the-badge)](#why-it-is-different)
 
-[**Open the Hub →**](https://rohitprajapat131986-create.github.io/splitcraft-studio/hub.html)
+[**Open Studio (Bento UI) →**](https://rohitprajapat131986-create.github.io/splitcraft-studio/) · [**Open Classic 2,011+ Hub →**](https://rohitprajapat131986-create.github.io/splitcraft-studio/hub.html)
 
 </div>
 
@@ -20,37 +20,37 @@
 - Works from a static host (GitHub Pages) as plain HTML/CSS/JS
 - MIT licensed, free forever
 
-## What's inside
+## What's inside (2,011 Live Tools)
 
-| Studio | Tools | Examples |
+| Studio | Live Tools | Examples |
 |---|---|---|
-| 🖼️ Image | 27+ | Grid splitter, batch compress, background remover, passport photo, cropper |
-| 💻 Dev | 92+ | JSON / SQL / YAML / XML formatters, JWT, regex, curl→fetch, UUID, hex dump |
-| ⚡ Text | 64+ | Case converters, SEO meta tags, SRT tools, CSV↔JSON, word cloud |
-| 📐 Math & Finance | 400+ | Unit converters, GST, EMI/SIP, tax regimes, GPA, health & medical calculators |
-| 📄 PDF | 12+ | Merge, split, rotate, watermark, images→PDF, extract text |
-| 🎵 Audio | 12+ | Trim, WAV convert, speed, fade, waveform, BPM tapper |
-| 🎬 Video | 12+ | Trim, speed, frames, GIF, rotate, storyboard |
-| ⚛️ Physics | 18+ | Projectile, pendulum, lens, Ohm's law, orbital speed, simulations |
-| 🧪 Chemistry | 16+ | Periodic table, molar mass, balancer, pH, titration, half-life |
+| 📐 Math & Finance | 1,066 | Unit converters, engineering formulas, GST, EMI/SIP, tax regimes, GPA, health & medical calculators |
+| 💻 Dev | 252 | JSON / SQL / YAML / XML formatters, JWT, regex, curl→fetch, UUID, hex dump, encoders |
+| ⚡ Text | 251 | Case converters, SEO meta tags, SRT tools, CSV↔JSON, diff, markdown, word cloud |
+| ⚛️ Physics & Sims | 243 | Projectile, pendulum, lens, Ohm's law, orbital speed, thermodynamics, interactive sims |
+| 🧪 Chemistry | 111 | Periodic table, molar mass, equation balancer, pH, titration, gas laws, half-life |
+| 🖼️ Image | 52 | Grid splitter, batch compress, background remover, passport photo, cropper, filters |
+| 📄 PDF | 12 | Merge, split, rotate, watermark, images→PDF, extract text |
+| 🎵 Audio | 12 | Trim, WAV convert, speed, fade, waveform, BPM tapper |
+| 🎬 Video | 12 | Trim, speed, frames, GIF, rotate, storyboard |
 
-Counts update automatically from the catalog (`hub-catalog*.js`).
+Total: **2,011 live** (+ 6 queued) verified across `hub-catalog.js` through `hub-catalog-b14.js`.
 
-## Open the hub
+## Open the studio
 
-1. Go to **https://rohitprajapat131986-create.github.io/splitcraft-studio/hub.html**
-2. Search or pick a category, hit *Open*
-3. Everything runs locally — bookmark it, works offline once cached by your browser
+1. **Obsidian Precision Bento UI:** https://rohitprajapat131986-create.github.io/splitcraft-studio/
+2. **Classic Full Catalog Hub (2,011 LIVE):** https://rohitprajapat131986-create.github.io/splitcraft-studio/hub.html
+3. Search or pick a category, hit *Open* — everything runs locally in your browser
 
 ## Repo layout
 
 ```
-hub.html              # all-in-one hub that lists every tool
-hub-catalog*.js       # per-batch tool catalog (id, category, name, url)
-tools/                # each studio page + its engine and data files
-index.html, app.js    # original image splitter studio
-ROADMAP.md            # batch plan toward 2,000+ tools
-CREDITS.md            # open-source libraries and licenses
+index.html, studio.css, css/, js/   # Obsidian Precision Bento UI (multi-page hash router)
+hub.html                            # all-in-one classic hub listing all 2,011+ tools
+hub-catalog*.js                     # per-batch tool catalogs (base through Batch 14)
+tools/                              # studio pages, engines & data packs (b8–b14)
+ROADMAP.md                          # completed Batches 1–14 milestone & counts
+CREDITS.md                          # open-source libraries and licenses
 ```
 
 ## Build rules
@@ -62,7 +62,7 @@ CREDITS.md            # open-source libraries and licenses
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md). Current target: **2,000+ tools** across image, dev, text, math, pdf, audio, video, physics, chemistry.
+See [ROADMAP.md](ROADMAP.md). The **2,000+ tools milestone is achieved (2,011 live)** across image, dev, text, math, pdf, audio, video, physics, and chemistry.
 
 ## Credits
 

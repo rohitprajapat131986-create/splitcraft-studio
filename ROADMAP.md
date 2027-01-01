@@ -1,21 +1,32 @@
-# SplitCraft All-in-One Studio — Build Roadmap (`v2.0` -> Full Catalog)
+# SplitCraft All-in-One Studio — Build Roadmap (`2,011 LIVE` ✅)
 
-Target: Grow **SplitCraft Studio** into a modular, 100% browser-side, zero-backend All-in-One Studio inspired by the full catalogs of `qilingtools.com/en` (796 tools across 9 categories) and `miniwebtool.com` (2,080+ tools).
+Target: Grow **SplitCraft Studio** into a modular, 100% browser-side, zero-backend All-in-One Studio inspired by the full catalogs of `qilingtools.com/en` (796 tools) and `miniwebtool.com` (2,080+ tools).
 
-## Live Right Now: 81 Working Browser-Side Tools
+## Live Right Now: 2,011 Working Browser-Side Tools (Batches 1–14 Complete)
 
-- **Game-Style Studio Hub (`hub.html`)** — `Ctrl+K` quick search, category chips, category summary cards, `Live Only` toggle, `Favorites Only` toggle, `Random Live Tool` launcher, and `localStorage` XP/Level explorer progress tracker.
-- **Image Studio (`index.html`, 10 live v1.0 tools + Grid Maker v1.1)** — Image Splitter Pro, Grid Maker v1.1 (draggable crop border, 0–200px gap fill with color/transparent, gap presets, `photo-full.jpg` in ZIP), Image Resizer, Image Compressor, Crop & Circle Avatar, Rotate/Border/Shadow, Merge & Collage Grid, Add Text & Watermark, Pixel Art & Halftone, Aspect Ratio & DPI Calc, Metadata Inspector & Stripper.
-- **Image Studio Batch 2 (`tools/image-batch-2.html`, 16 live v2.1 tools)** — Palette Extractor, Eyedropper, HEIC to JPG/PNG, SVG to PNG, EXIF Reader, Pro Cropper, Batch Compressor, Color Transfer, Line Art Extractor, Background Remover, Rounded Mask, Passport Photo, Photo Filters, Vignette, Jigsaw Pieces, Format Converter.
-- **PDF Studio Batch 3 (`tools/pdf-studio.html`, 12 live v2.2 tools)** — Merge PDFs, Extract Pages, Split All Pages, Rotate PDF, Delete Pages, Reorder Pages, PDF to PNG/JPG, Images to PDF, Watermark PDF, Add Page Numbers, PDF Info & Metadata, Extract Text.
-- **Audio Studio Batch 4 (`tools/audio-studio.html`, 12 live v2.3 tools)** — Audio Trimmer, Audio to WAV, Volume Booster, Speed Changer, Reverse Audio, Fade In/Out, Merge Audio, Tone Generator, Metronome, BPM Tapper, Waveform Image, Noise Generator.
-- **Dev Studio (`tools/dev-studio.html`, 10 live v2.0 tools)** — JSON Formatter & Validator, Base64 Encode/Decode, URL Encode/Decode, JWT Decoder, SHA-256/SHA-1 Hash, UUID v4 Generator, Password Generator, Regex Live Tester, Timestamp Converter, Color Converter (HEX/RGB/HSL).
-- **Text & Productivity (`tools/text-productivity.html`, 10 live v2.0 tools)** — Word & Character Counter, Case Converter, Text Diff Checker, Sort/Dedupe & Clean Lines, Find & Replace, Markdown Live Preview, QR Code Generator, Stopwatch & Timer, Random Name Picker Wheel, Slug & Word Frequency.
-- **Math, Finance & Science (`tools/math-science.html`, 10 live v2.0 tools)** — Scientific Calculator, Percentage & Discount Calc, EMI/Loan Calculator, SIP & Compound Interest, Quadratic Equation Solver, Fraction Simplifier & GCD/LCM, BMI & BMR Calculator, Unit Converter, Number Base Converter, Age & Date Difference.
+- **Math & Finance:** 1,066 live tools
+- **Dev Studio:** 252 live tools
+- **Text & Productivity:** 251 live tools
+- **Physics & Sims:** 243 live tools
+- **Chemistry Lab:** 111 live tools
+- **Image Studio:** 52 live tools
+- **PDF Studio:** 12 live tools
+- **Audio Studio:** 12 live tools
+- **Video Studio:** 12 live tools
+- **Queued:** 6 tools (`2,017` total catalog entries)
 
-## Queued Modular Batches (For Pally / Contributor PRs)
+### Recent Milestone Batches (Batches 8–14)
+- **Batch 8 (`mega-suite.js`):** +100 tools (227 live)
+- **Batch 9 (`mega-suite-b9.js`):** +300 tools (527 live)
+- **Batch 10 (`mega-suite-b10.js`):** +94 tools (621 live)
+- **Batch 11 (`hub-catalog-b11*.js`):** +126 tools (747 live)
+- **Batch 12 (`hub-catalog-b12.js`):** Multi-page hash-routed site + Obsidian Precision Bento UI upgrade
+- **Batch 13 (`hub-catalog-b13.js`):** Expansion pack pushing past 1,011 live
+- **Batch 14 (`mega-suite-b14.js` + `b14-*.js`):** +1,000 new browser-side tools (**2,011 LIVE**, 2,000+ milestone achieved ✅)
 
-Build one batch at a time in its own branch/PR. Every new tool must be **100% client-side** (no uploads, no backend), pass `node --check`, and be registered in `hub-catalog.js` with `status: "live"`.
+---
+
+## Original Modular Architecture & Batches 1–7 History
 
 ### Batch 1 — Grid Maker v1.1 Upgrade (`index.html`) — ✅ Done
 Reference: `https://qilingtools.com/en/image/grid`
@@ -25,45 +36,32 @@ Reference: `https://qilingtools.com/en/image/grid`
 - Export `photo-full.jpg` alongside individual grid slices in ZIP ✅
 - Keep existing v1.0 tools intact ✅
 
-### Batch 2 — Image Studio Expansion (`tools/image-batch-2.html`, target: 110+ more tools) — 🚧 In progress (Part 1: 16 live)
-Done in Part 1: color transfer ✅, palette extractor ✅, eyedropper ✅, line art / sketch extractor ✅, background tint remover ✅, jigsaw puzzle maker ✅, rounded mask ✅, passport photo maker ✅, HEIC converter ✅, SVG converter ✅, batch compressor ✅, pro cropper ✅, EXIF reader ✅, photo filters ✅, vignette ✅, format converter ✅
-Still queued: collage templates, seal/stamp extractor, AVIF/WebP converter extras, and the rest of the 110+ list
+### Batch 2 — Image Studio Expansion (`tools/image-batch-2.html`, Part 1: 16 live) — ✅ Done
+Done: color transfer, palette extractor, eyedropper, line art / sketch extractor, background tint remover, jigsaw puzzle maker, rounded mask, passport photo maker, HEIC converter, SVG converter, batch compressor, pro cropper, EXIF reader, photo filters, vignette, format converter.
 
-### Batch 3 — PDF Studio Pack (`tools/pdf-studio.html`, target: 74 tools) — 🚧 In progress (Part 1: 12 live)
+### Batch 3 — PDF Studio Pack (`tools/pdf-studio.html`, 12 live) — ✅ Done
 Client-side libs: `pdf-lib` 1.17.1 (MIT), `pdf.js` 3.11.174 (Apache-2.0) — zero upload
-Done in Part 1: merge ✅, extract pages ✅, split all ✅, rotate ✅, delete ✅, reorder ✅, PDF to PNG/JPG ✅, images to PDF ✅, watermark ✅, page numbers ✅, metadata ✅, extract text ✅
-Still queued: basic compress, grayscale flatten, booklet/N-up, deskew, page crop/resize, forms and the rest of the 74 list
+Done: merge, extract pages, split all, rotate, delete, reorder, PDF to PNG/JPG, images to PDF, watermark, page numbers, metadata, extract text.
 
-### Batch 4 — Audio Studio Pack (`tools/audio-studio.html`, target: 54 tools) — 🚧 In progress (Part 1: 12 live)
-Client-side: Web Audio API (no extra lib needed for Part 1; howler.js 25.5k★ MIT, Tone.js 15.2k★ MIT, wavesurfer.js 10.5k★ BSD-3 found for later parts)
-Done in Part 1: trimmer ✅, audio to WAV ✅, volume booster ✅, speed changer ✅, reverse ✅, fade in/out ✅, merge ✅, tone generator ✅, metronome ✅, BPM tapper ✅, waveform image ✅, noise generator ✅
-Still queued: audio converter MP3, pitch shifter, silence trimmer, voice recorder, spectrogram, and the rest of the 54 list
+### Batch 4 — Audio Studio Pack (`tools/audio-studio.html`, 12 live) — ✅ Done
+Client-side: Web Audio API
+Done: trimmer, audio to WAV, volume booster, speed changer, reverse, fade in/out, merge, tone generator, metronome, BPM tapper, waveform image, noise generator.
 
-### Batch 5 — Video Studio Pack (`tools/video-studio.html`, target: 53 tools)
-Client-side libs: Canvas/MediaRecorder, optional `ffmpeg.wasm` 18.1k★ MIT
-- Trim, crop, resize, speed change, mute/extract audio
-- Video to GIF / frame snapshot extractor
-- Side-by-side compare player & loop preview
-- Image slideshow to video exporter
+### Batch 5 — Video Studio Pack (`tools/video-studio.html`, 12 live) — ✅ Done
+Client-side libs: Canvas/MediaRecorder, `gif.js` 0.2.0 (MIT)
+Done: trim, crop, resize, speed change, mute/extract audio, video to GIF, frame snapshot extractor, storyboard.
 
-### Batch 6 — Physics & Sims Pack (`tools/physics-studio.html`, target: 196 tools)
-Client-side libs found: matter-js 18.9k★ MIT, mathjs 15.1k★ Apache-2.0, KaTeX 20.7k★ MIT
-- Projectile motion, pendulum, spring-mass, wave interference
-- Optics lens/mirror ray diagrams
-- Circuit Ohm's law / RC / divider calculators & oscilloscope demo
-- Mechanics, thermodynamics, electromagnetism formula solvers
+### Batch 6 — Physics & Sims Pack (`tools/physics-studio.html`, expanded to 243 live) — ✅ Done
+Done: projectile motion, pendulum, spring-mass, wave interference, optics, circuits, mechanics, thermodynamics, electromagnetism formula solvers.
 
-### Batch 7 — Chemistry Lab Pack (`tools/chemistry-studio.html`, target: 70 tools)
-- Chemical equation balancer & molar mass calculator
-- Interactive periodic table with element lookup
-- pH, buffer, dilution (`M1V1 = M2V2`), and titration calculators
-- Ideal gas law, stoichiometry, and unit conversion pack
+### Batch 7 — Chemistry Lab Pack (`tools/chemistry-studio.html`, expanded to 111 live) — ✅ Done
+Done: chemical equation balancer, molar mass calculator, interactive periodic table, pH, buffer, dilution (`M1V1 = M2V2`), titration, ideal gas law, stoichiometry.
 
 ## Architecture Rules
 
-1. **Single source of truth:** Register every live or queued tool in `hub-catalog.js`.
+1. **Single source of truth:** Register every live or queued tool in `hub-catalog*.js`.
 2. **Modular packs:** Put new tool packs under `tools/<category>.html` using shared `hub-styles.css`.
-3. **Never break existing tools:** Do not overwrite or remove working v1.0/v2.0 tools when adding new batches.
+3. **Never break existing tools:** Do not overwrite or remove working tools when adding new batches.
 4. **Zero backend:** All processing happens locally in the browser using Canvas, Web Crypto, Web Audio, PDF.js/pdf-lib, or WASM.
 5. **Syntax check required:** Verify JS syntax (`node --check`) on every modified script before pushing/opening a PR.
 6. **Reuse open-source first (Rule 7):** Search GitHub first for a mature, permissively licensed (MIT/Apache-2.0/BSD/ISC) library — prefer high-star (100+★) repos, reuse it, and only build from scratch when nothing suitable exists; pin CDN versions and list them in `CREDITS.md`.
