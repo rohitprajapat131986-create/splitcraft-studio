@@ -1,35 +1,79 @@
-// SplitCraft Studio — Batch 11 catalog extension
+// SplitCraft Studio — Batch 11 catalog extension (83 live tools)
 (function () {
   'use strict';
   if (!Array.isArray(window.STUDIO_TOOLS)) return;
   var L = [
-    ['b11-due-date', 'Pregnancy Due Date (LMP)'], ['b11-ovulation', 'Ovulation & Fertile Window'],
-    ['b11-preg-week', 'Pregnancy Week Today'], ['b11-gest-age', 'Gestational Age'],
-    ['b11-preg-weight', 'Pregnancy Weight Gain Range'], ['b11-ivf-due', 'IVF Due Date'],
-    ['b11-child-bmi', 'Child & Teen BMI'], ['b11-baby-sleep', 'Baby Sleep Hours by Age'],
-    ['b11-bsa', 'Body Surface Area'], ['b11-creat-clear', 'Creatinine Clearance (Cockcroft-Gault)'],
-    ['b11-bun-creat', 'BUN : Creatinine Ratio'], ['b11-corr-sodium', 'Corrected Sodium'],
-    ['b11-a1c-glucose', 'HbA1c ↔ Average Glucose'], ['b11-glucose-conv', 'Blood Sugar mg/dL ↔ mmol/L'],
-    ['b11-bp-cat', 'Blood Pressure Category'], ['b11-blood-compat', 'Blood Type Compatibility'],
-    ['b11-dose', 'Weight-Based Dose'], ['b11-alcohol-cal', 'Alcohol Calorie Estimate'],
-    ['b11-caffeine-half', 'Caffeine Half-Life'], ['b11-hrr', 'Heart Rate Recovery'],
-    ['b11-steps-dist', 'Steps to Distance'], ['b11-bf-calories', 'Breastfeeding Calorie Needs'],
-    ['b11-cricket-rr', 'Cricket Run Rate'], ['b11-cricket-sr', 'Batting Strike Rate'],
-    ['b11-bowl-econ', 'Bowling Economy'], ['b11-era', 'Baseball ERA'],
-    ['b11-golf-hcp', 'Golf Handicap Estimate'], ['b11-rugby-points', 'Rugby Score Builder'],
-    ['b11-tennis-grip', 'Tennis Grip Size'], ['b11-swim-pace', 'Swimming Pace & SWOLF'],
-    ['b11-tri-pace', 'Triathlon Pace Planner'], ['b11-climb-grade', 'Climbing Grade Converter'],
-    ['b11-dog-age', 'Dog Age in Human Years'], ['b11-cat-age', 'Cat Age in Human Years'],
-    ['b11-dog-food', 'Dog Food Portion per Day'], ['b11-cat-calories', 'Cat Daily Calories'],
-    ['b11-puppy-weight', 'Puppy Adult Weight Predictor'], ['b11-dog-pregnancy', 'Dog Pregnancy Calendar'],
-    ['b11-aquarium', 'Aquarium Volume & Stocking'], ['b11-aq-heater', 'Aquarium Heater Wattage'],
-    ['b11-horse-hay', 'Horse Hay per Day'], ['b11-crate-size', 'Pet Crate Size Finder'],
-    ['b11-gpa', 'GPA Calculator'], ['b11-cgpa-pct', 'CGPA ↔ Percentage'],
-    ['b11-weighted-grade', 'Weighted Grade Calculator'], ['b11-final-needed', 'Final Exam Grade Needed'],
-    ['b11-score-grade', 'Test Score to Grade'], ['b11-sat-act', 'SAT ↔ ACT Concordance'],
-    ['b11-sigfigs', 'Significant Figures Rounder']
+    ['b11-due-date', 'math', 'Pregnancy Due Date (LMP)'], ['b11-ovulation', 'math', 'Ovulation & Fertile Window'],
+    ['b11-preg-week', 'math', 'Pregnancy Week Today'], ['b11-gest-age', 'math', 'Gestational Age'],
+    ['b11-preg-weight', 'math', 'Pregnancy Weight Gain Range'], ['b11-ivf-due', 'math', 'IVF Due Date'],
+    ['b11-child-bmi', 'math', 'Child & Teen BMI'], ['b11-baby-sleep', 'math', 'Baby Sleep Hours by Age'],
+    ['b11-bsa', 'math', 'Body Surface Area'], ['b11-creat-clear', 'math', 'Creatinine Clearance (Cockcroft-Gault)'],
+    ['b11-bun-creat', 'math', 'BUN : Creatinine Ratio'], ['b11-corr-sodium', 'math', 'Corrected Sodium'],
+    ['b11-a1c-glucose', 'math', 'HbA1c ↔ Average Glucose'], ['b11-glucose-conv', 'math', 'Blood Sugar mg/dL ↔ mmol/L'],
+    ['b11-bp-cat', 'math', 'Blood Pressure Category'], ['b11-blood-compat', 'math', 'Blood Type Compatibility'],
+    ['b11-dose', 'math', 'Weight-Based Dose'], ['b11-alcohol-cal', 'math', 'Alcohol Calorie Estimate'],
+    ['b11-caffeine-half', 'math', 'Caffeine Half-Life'], ['b11-hrr', 'math', 'Heart Rate Recovery'],
+    ['b11-steps-dist', 'math', 'Steps to Distance'], ['b11-bf-calories', 'math', 'Breastfeeding Calorie Needs'],
+    ['b11-cricket-rr', 'math', 'Cricket Run Rate'], ['b11-cricket-sr', 'math', 'Batting Strike Rate'],
+    ['b11-bowl-econ', 'math', 'Bowling Economy'], ['b11-era', 'math', 'Baseball ERA'],
+    ['b11-golf-hcp', 'math', 'Golf Handicap Estimate'], ['b11-rugby-points', 'math', 'Rugby Score Builder'],
+    ['b11-tennis-grip', 'math', 'Tennis Grip Size'], ['b11-swim-pace', 'math', 'Swimming Pace & SWOLF'],
+    ['b11-tri-pace', 'math', 'Triathlon Pace Planner'], ['b11-climb-grade', 'math', 'Climbing Grade Converter'],
+    ['b11-dog-age', 'math', 'Dog Age in Human Years'], ['b11-cat-age', 'math', 'Cat Age in Human Years'],
+    ['b11-dog-food', 'math', 'Dog Food Portion per Day'], ['b11-cat-calories', 'math', 'Cat Daily Calories'],
+    ['b11-puppy-weight', 'math', 'Puppy Adult Weight Predictor'], ['b11-dog-pregnancy', 'math', 'Dog Pregnancy Calendar'],
+    ['b11-aquarium', 'math', 'Aquarium Volume & Stocking'], ['b11-aq-heater', 'math', 'Aquarium Heater Wattage'],
+    ['b11-horse-hay', 'math', 'Horse Hay per Day'], ['b11-crate-size', 'math', 'Pet Crate Size Finder'],
+    ['b11-gpa', 'math', 'GPA Calculator'], ['b11-cgpa-pct', 'math', 'CGPA ↔ Percentage'],
+    ['b11-weighted-grade', 'math', 'Weighted Grade Calculator'], ['b11-final-needed', 'math', 'Final Exam Grade Needed'],
+    ['b11-score-grade', 'math', 'Test Score to Grade'], ['b11-sat-act', 'math', 'SAT ↔ ACT Concordance'],
+    ['b11-sigfigs', 'math', 'Significant Figures Rounder'],
+    ['b11-drywall', 'math', 'Drywall Sheets & Compound'], ['b11-studs', 'math', 'Framing Stud Count'],
+    ['b11-shingles', 'math', 'Roofing Shingles'], ['b11-decking', 'math', 'Decking Boards'],
+    ['b11-deck-stain', 'math', 'Deck Stain Coverage'], ['b11-fence', 'math', 'Fence Panels & Posts'],
+    ['b11-insulation', 'math', 'Insulation R-Value & Batts'], ['b11-stairs', 'math', 'Stair Rise & Run'],
+    ['b11-wallpaper', 'math', 'Wallpaper Rolls'], ['b11-grout', 'math', 'Tile Grout & Thinset'],
+    ['b11-gravel', 'math', 'Gravel / Sand / Topsoil'], ['b11-sod', 'math', 'Sod / Turf Area'],
+    ['b11-asphalt', 'math', 'Asphalt Tonnage'], ['b11-siding', 'math', 'Siding Squares'],
+    ['b11-yaml-fmt', 'dev', 'YAML Indent Checker'], ['b11-xml-fmt', 'dev', 'XML Formatter'],
+    ['b11-sql-fmt', 'dev', 'SQL Formatter'], ['b11-json-sql', 'dev', 'JSON → SQL INSERT'],
+    ['b11-json-ts', 'dev', 'JSON → TypeScript Interface'], ['b11-json-schema', 'dev', 'JSON Schema Generator'],
+    ['b11-jsonpath', 'dev', 'Simple JSON Path Picker'], ['b11-mock-data', 'dev', 'Mock JSON Data Generator'],
+    ['b11-curl-fetch', 'dev', 'curl → fetch() Converter'], ['b11-graphql-fmt', 'dev', 'GraphQL Query Formatter'],
+    ['b11-openapi-view', 'dev', 'OpenAPI Endpoint List'], ['b11-hex-viewer', 'dev', 'Text to Hex Dump'],
+    ['b11-ipv6', 'dev', 'IPv6 Expander'], ['b11-htaccess', 'dev', '.htaccess Redirect Generator'],
+    ['b11-uuid-bulk', 'dev', 'UUID v4 Bulk Generator'], ['b11-pw-strength', 'dev', 'Password Strength Checker'],
+    ['b11-jsonl', 'dev', 'JSON Lines ↔ JSON Array'], ['b11-query-parser', 'dev', 'URL Query Parser'],
+    ['b11-headers-json', 'dev', 'HTTP Headers → JSON'], ['b11-mime', 'dev', 'MIME Type Lookup']
   ];
-  window.STUDIO_TOOLS.push.apply(window.STUDIO_TOOLS, L.map(function (r) {
-    return { id: r[0], cat: 'math', name: r[1], desc: r[1] + ' — free browser-side tool, no upload, no sign-up.', url: 'tools/mega-suite-b11.html#' + r[0], status: 'live', tag: 'v3.0' };
-  }));
+  var seen = {};
+  window.STUDIO_TOOLS.forEach(function (t) { seen[t.id] = 1; });
+  var add = [];
+  L.forEach(function (r) {
+    if (seen[r[0]]) return;
+    seen[r[0]] = 1;
+    add.push({ id: r[0], cat: r[1], name: r[2], desc: r[2] + ' — free browser-side tool, no upload, no sign-up.', url: 'tools/mega-suite-b11.html#' + r[0], status: 'live', tag: 'v3.0' });
+  });
+  window.STUDIO_TOOLS.push.apply(window.STUDIO_TOOLS, add);
+
+  // keep the hub counters in sync with the real catalog
+  function sync() {
+    var tools = window.STUDIO_TOOLS || [];
+    var live = tools.filter(function (t) { return t.status === 'live'; }).length;
+    var badge = document.querySelector('.brand-badge');
+    if (badge) badge.textContent = 'v3.0 · ' + live + ' LIVE';
+    var hero = document.querySelector('.hero p strong');
+    if (hero) hero.textContent = live + ' live tools';
+    var xp = document.getElementById('xpExplored');
+    if (xp) xp.textContent = '0 / ' + live + ' explored';
+    var nav = document.querySelectorAll('.nav-links .nav-btn');
+    var counts = {};
+    tools.forEach(function (t) { if (t.status === 'live') counts[t.cat] = (counts[t.cat] || 0) + 1; });
+    nav.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var key = href.indexOf('dev-studio') > -1 ? 'dev' : href.indexOf('text-productivity') > -1 ? 'text' : href.indexOf('mega-suite') > -1 ? 'math' : href.indexOf('index.html') > -1 ? 'image' : null;
+      if (key && counts[key]) a.textContent = a.textContent.replace(/\(\d+\)/, '(' + counts[key] + ')');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
 })();
