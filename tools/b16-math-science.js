@@ -167,7 +167,8 @@
       for (let i = 0; i < 60; i++) {
         const y = f(x), dy = df(x);
         if (Math.abs(y) < 1e-10) break;
-        if (Math.abs(dy) < 1e-12) { x += 0.37; continue; }\n        x -= y / dy;
+        if (Math.abs(dy) < 1e-12) { x += 0.37; continue; }
+        x -= y / dy;
       }
       return `Approximate Real Root: x ≈ ${fmt(x, 6)}\nf(x) residual: ${f(x).toExponential(2)}\nf(0) = ${fmt(d,4)} | f(1) = ${fmt(f(1),4)}`;
     }
