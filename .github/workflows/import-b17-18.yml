@@ -1,0 +1,36 @@
+name: Import Verified Batch 17+18
+
+on:
+  push:
+    branches:
+      - feat/batch17-18-verified
+    paths:
+      - .github/workflows/import-b17-18.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/batch17-18-verified
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download and verify ZIP
+        run: |
+          curl -fsSL -o /tmp/b17-18.zip "https://airtap.ai/files/cfda8aad72df368529f4553617928456c96e36f17710559cdd1bebc382dde38a/blob_rY6UuKZPLX6pd7pLcsN69dpgEVNi/splitcraft-batch17-18-verified.zip"
+          echo "502982602e0c769114e8c67c42b918a69d7d7116a24e3085a7f02ab9be133372  /tmp/b17-18.zip" | sha256sum -c -
+          unzip -o /tmp/b17-18.zip -d .
+          rm -f /tmp/b17-18.zip .github/workflows/import-b17-18.yml
+
+      - name: Commit and push verified files
+        run: |
+          git config user.name "rohitprajapat131986-create"
+          git config user.email "rohitprajapat131986@gmail.com"
+          git add -A
+          git commit -m "feat: Batch 17+18 verified (+801 original browser-side tools, 3,348 live, v3.8)"
+          git push origin HEAD:feat/batch17-18-verified
